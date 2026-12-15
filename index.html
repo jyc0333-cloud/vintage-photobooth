@@ -5,12 +5,41 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>메리 빈티지 포토부스</title>
 <meta name="description" content="크리스마스 빈티지 네컷 사진관 — 찍고, 고르고, 꾸미고, QR이나 이메일로 받아 가요.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeon+Sung&family=Black+And+White+Picture&family=Gugi&family=Jua&family=Stylish&family=Single+Day&family=Poor+Story&family=Do+Hyeon&family=Gaegu:wght@700&family=Nanum+Pen+Script&family=Hi+Melody&family=Gamja+Flower&family=Sunflower:wght@500;700&family=Lobster&family=Special+Elite&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Special+Elite&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
-:root{--kf:"Yeon Sung";--lf:"Yeon Sung";--ar:4/3;--sw:clamp(110px,11vw,150px);--green:#1c3a29;--deep:#11261a;--red:#a32a2f;--red2:#741a1f;--gold:#d9b05a;--cream:#f6eedb;--paper:#efe3c6;--ink:#2b2018;--muted:#77664f;--bh:56px;--oh:48px;--top:44px}
+@font-face{font-family:'KEuljiro';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/bm-euljiro@0.2.1/BMEULJIROTTF.woff2) format('woff2')}
+@font-face{font-family:'KEuljiro10';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/bm-euljiro-10years-later@0.2.1/BMEuljiro10yearslater.woff2) format('woff2')}
+@font-face{font-family:'KHannaPro';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/bm-hanna-pro@0.2.0/BMHANNAPro.woff2) format('woff2')}
+@font-face{font-family:'KHanna11';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/bm-hanna-11yrs@0.2.1/BMHANNA_11yrs_ttf.woff2) format('woff2')}
+@font-face{font-family:'KKirang';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/bm-kiranghaerang@0.2.0/BMKIRANGHAERANG-TTF.woff2) format('woff2')}
+@font-face{font-family:'KMaple';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nexon-maplestory@0.2.0/Maplestory_Bold.woff2) format('woff2')}
+@font-face{font-family:'KBazzi';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nexon-bazzi@0.3.0/Bazzi.woff2) format('woff2')}
+@font-face{font-family:'KNeoDGM';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/neodgm@0.5.0/neodgm.woff2) format('woff2')}
+@font-face{font-family:'KGalmuri';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2) format('woff2')}
+@font-face{font-family:'KMabeopsa';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/hakgyoansim-mabeopsa@0.1.0/HakgyoansimMabeopsaR.woff2) format('woff2')}
+@font-face{font-family:'KButpen';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/hakgyoansim-butpen@0.1.0/HakgyoansimButpenB.woff2) format('woff2')}
+@font-face{font-family:'KSquareRound';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-square-round@0.2.0/NanumSquareRoundEB.woff2) format('woff2')}
+@font-face{font-family:'LDahaeng';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-handwritting-dahaengche@0.2.0/dahaengche.woff2) format('woff2')}
+@font-face{font-family:'LSonpyeonji';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-handwritting-sonpyeonjiche@0.2.0/sonpyeonjiche.woff2) format('woff2')}
+@font-face{font-family:'LJunghak';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-handwritting-junghagsaeng@0.2.0/junghagsaeng.woff2) format('woff2')}
+@font-face{font-family:'LHippie';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-handwritting-baleunhipi@0.2.0/baleunhipi.woff2) format('woff2')}
+@font-face{font-family:'LGoryeo';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-handwritting-golyeogeulkkol@0.2.0/golyeogeulkkol.woff2) format('woff2')}
+@font-face{font-family:'LCheolpil';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-handwritting-cheolpilgeul-ssi@0.2.0/cheolpilgeul-ssi.woff2) format('woff2')}
+@font-face{font-family:'LGrandma';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-handwritting-oehalmeonigeul-ssi@0.2.0/oehalmeonigeul-ssi.woff2) format('woff2')}
+@font-face{font-family:'LMasisso';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-handwritting-mas-issneunche@0.2.0/mas-issneunche.woff2) format('woff2')}
+@font-face{font-family:'LGomsin';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-handwritting-gomsinche@0.2.0/gomsinche.woff2) format('woff2')}
+@font-face{font-family:'LTtobak';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-handwritting-ttobagttobag@0.2.0/ttobagttobag.woff2) format('woff2')}
+@font-face{font-family:'LKkokkoma';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/hakgyoansim-kkokkoma@0.1.0/HakgyoansimKkokkomaR.woff2) format('woff2')}
+@font-face{font-family:'LBarunpen';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-barun-pen@0.2.0/NanumBarunpenR.woff2) format('woff2')}
+@font-face{font-family:'KBody';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-square-round@0.2.0/NanumSquareRoundR.woff2) format('woff2')}
+@font-face{font-family:'KBody';font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-square-round@0.2.0/NanumSquareRoundB.woff2) format('woff2')}
+</style>
+<style>
+:root{--kf:"KEuljiro";--lf:"LDahaeng";--ar:4/3;--sw:clamp(110px,11vw,150px);--green:#1c3a29;--deep:#11261a;--red:#a32a2f;--red2:#741a1f;--gold:#d9b05a;--cream:#f6eedb;--paper:#efe3c6;--ink:#2b2018;--muted:#77664f;--bh:56px;--oh:48px;--top:44px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;overflow:hidden;color:var(--cream);font:500 16px/1.5 "Sunflower",sans-serif;background:repeating-linear-gradient(90deg,#1a3727 0 30px,#1e3d2c 30px 60px)}
+body{margin:0;overflow:hidden;color:var(--cream);font:400 16px/1.5 "KBody",sans-serif;background:repeating-linear-gradient(90deg,#1a3727 0 30px,#1e3d2c 30px 60px)}
 button,input,select{font:inherit;color:inherit}
 h1,h2,h3,p{margin:0}
 .btn{height:var(--bh);padding:0 22px;border-radius:12px;border:2px solid var(--gold);background:var(--red);color:var(--cream);font:19px var(--kf),sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 0 var(--red2);transition:transform .08s,box-shadow .08s;white-space:nowrap}
@@ -80,7 +109,7 @@ body::before{content:"";position:fixed;inset:0;z-index:29;pointer-events:none;ba
 .pick-lay{font:20px var(--kf),sans-serif;color:#f3e3b6;text-align:center;margin-bottom:-6px}
 .lay-btn{height:86px;justify-content:flex-start;gap:16px;padding:0 20px;text-align:start}
 .lay-btn b{display:block;font:400 24px var(--kf),sans-serif}
-.lay-btn small{display:block;font:500 15px "Sunflower",sans-serif;color:#f3dcb0}
+.lay-btn small{display:block;font:400 15px "KBody",sans-serif;color:#f3dcb0}
 .li{display:grid;gap:3px;flex:none;padding:4px;background:var(--cream);border-radius:3px}
 .li i{background:#7d6a4f}
 .li.strip{grid-template-columns:24px;grid-auto-rows:18px;height:auto}
@@ -253,7 +282,7 @@ body::before{content:"";position:fixed;inset:0;z-index:29;pointer-events:none;ba
 #optFilter canvas{height:64px;width:auto;max-width:100%;border-radius:6px;display:block}
 .two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ta{height:auto;min-height:72px;padding:10px 12px;resize:none;font:22px/1.4 var(--lf),cursive;font-weight:400}
+.ta{height:auto;min-height:72px;padding:10px 12px;resize:none;font:var(--lfs,22px)/1.35 var(--lf),cursive;font-weight:400}
 .inp{width:100%;height:var(--oh);border:2px solid #d4c29c;border-radius:10px;background:#fffaf0;padding:0 12px;color:var(--ink);font-size:16px}
 .panel .btn{font-size:17px}
 </style>
@@ -291,7 +320,7 @@ body::before{content:"";position:fixed;inset:0;z-index:29;pointer-events:none;ba
 .doms{gap:6px;margin-top:8px}
 #mOther[hidden],#mSchool[hidden]{display:none}
 .mm .opt{height:40px;font-size:16px}
-.sel3{gap:6px}.sel3 .inp{padding:0 6px;font:500 16px "Sunflower",sans-serif;appearance:auto}
+.sel3{gap:6px}.sel3 .inp{padding:0 6px;font:400 16px "KBody",sans-serif;appearance:auto}
 .addr{font-size:13.5px!important;word-break:break-all;color:var(--muted)!important;min-height:2.9em}
 .addr b{color:var(--red2)}
 .doms .opt{height:40px;font-size:14px;padding:0 4px}
@@ -331,13 +360,13 @@ body::before{content:"";position:fixed;inset:0;z-index:29;pointer-events:none;ba
 .set h2{font-size:24px;color:var(--red2)}
 .set .hint{font-size:13.5px;color:var(--muted);margin-top:4px}
 .set select.inp{appearance:auto}
-#setCap{font:21px var(--lf),cursive}
+#setCap{font:var(--lfs,21px) var(--lf),cursive}
 .fold{border:2px solid #d4c29c;border-radius:10px;background:#fbf6ea}
 .fold summary{height:var(--oh);display:flex;align-items:center;gap:10px;padding:0 14px;cursor:pointer;list-style:none;font:18px var(--kf),sans-serif;color:var(--ink)}
 .fold summary::-webkit-details-marker{display:none}
 .fold summary::after{content:"▾";margin-left:auto;transition:transform .2s}
 .fold[open] summary::after{transform:rotate(180deg)}
-.fold small{font:500 14px "Sunflower",sans-serif;color:var(--muted)}
+.fold small{font:400 14px "KBody",sans-serif;color:var(--muted)}
 .fold .grp{padding:0 12px 12px}
 .fontgrid{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.fontgrid .opt{font-size:19px}
 @media (max-width:900px),(orientation:portrait){
@@ -380,11 +409,12 @@ body{overflow:auto}
 const $=s=>document.querySelector(s);
 const DEFAULT_API='https://script.google.com/macros/s/AKfycbw086cq8NgaT7zfy03VP5QX30L3FgWdfbTc6Ia_XIrtOPIG_n6D43tyL9jMhJQk68h2/exec';
 const KEY='mvpb.settings.v2';
-const DEF={api:'',shots:8,secs:10,caption:'올해도 함께해서 고마웠어. 메리 크리스마스!',mirror:true,cam:'',idle:90,font:'Yeon Sung',lfont:'Yeon Sung'};
+const DEF={api:'',shots:8,secs:10,caption:'올해도 함께해서 고마웠어. 메리 크리스마스!',mirror:true,cam:'',idle:90,font:'KEuljiro',lfont:'LDahaeng'};
 let cfg=load();
-const FONTS=[["Yeon Sung", "연성체"], ["Black And White Picture", "흑백사진"], ["Gugi", "구기체"], ["Jua", "주아체"], ["Stylish", "스타일리시"], ["Single Day", "싱글데이"], ["Poor Story", "푸어스토리"], ["Do Hyeon", "도현체"]];
-const LFONTS=[['Yeon Sung','연성체'],['Gaegu','개구체'],['Nanum Pen Script','나눔손글씨 펜'],['Hi Melody','하이멜로디'],['Gamja Flower','감자꽃'],['Poor Story','푸어스토리'],['Single Day','싱글데이'],['Black And White Picture','흑백사진']],LSC={'Nanum Pen Script':1.3,'Hi Melody':1.12,'Gamja Flower':1.05};
-function applyLFont(f){document.documentElement.style.setProperty('--lf',`"${f}"`)}
+const FONTS=[["KEuljiro", "을지로체", 1], ["KEuljiro10", "을지로10년후", 1], ["KHannaPro", "한나 Pro", 1], ["KHanna11", "한나는 열한살", 1], ["KKirang", "기랑해랑", 1], ["KMaple", "메이플스토리", 1], ["KBazzi", "배찌체", 1], ["KNeoDGM", "Neo둥근모", 1], ["KGalmuri", "갈무리", 1], ["KMabeopsa", "학교안심 마법사", 1], ["KButpen", "학교안심 붓펜", 1], ["KSquareRound", "나눔스퀘어라운드", 1]];
+const LFONTS=[["LDahaeng", "다행체", 1.3], ["LSonpyeonji", "손편지체", 1.3], ["LJunghak", "중학생", 1.3], ["LHippie", "바른히피", 1.3], ["LGoryeo", "고려글꼴", 1.25], ["LCheolpil", "철필글씨", 1.35], ["LGrandma", "외할머니글씨", 1.35], ["LMasisso", "맛있는체", 1.35], ["LGomsin", "곰신체", 1.35], ["LTtobak", "또박또박", 1.35], ["LKkokkoma", "학교안심 꼬꼬마", 1.05], ["LBarunpen", "나눔바른펜", 1]];const LSC=Object.fromEntries([...FONTS,...LFONTS].map(x=>[x[0],x[2]]));
+if(!FONTS.some(x=>x[0]===cfg.font))cfg.font=DEF.font;if(!LFONTS.some(x=>x[0]===cfg.lfont))cfg.lfont=DEF.lfont;
+function applyLFont(f){const r=document.documentElement.style;r.setProperty('--lf',`"${f}"`);r.setProperty('--lfs',Math.round(21*(LSC[f]||1))+'px')}
 applyLFont(cfg.lfont);
 function applyFont(f){document.documentElement.style.setProperty('--kf',`"${f}"`)}
 applyFont(cfg.font);

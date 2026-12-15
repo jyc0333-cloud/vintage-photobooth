@@ -5,19 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>메리 빈티지 네컷 · 사진 받기</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeon+Sung&family=Sunflower:wght@500;700&family=Lobster&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&display=swap">
+<style>
+@font-face{font-family:'KEuljiro';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/bm-euljiro@0.2.1/BMEULJIROTTF.woff2) format('woff2')}
+@font-face{font-family:'KBody';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-square-round@0.2.0/NanumSquareRoundR.woff2) format('woff2')}
+@font-face{font-family:'KBody';font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@kfonts/nanum-square-round@0.2.0/NanumSquareRoundB.woff2) format('woff2')}
+</style>
 <style>
 :root{--green:#1c3a29;--red:#a32a2f;--red2:#741a1f;--gold:#d9b05a;--cream:#f6eedb;--ink:#2b2018;--muted:#77664f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100dvh;background:repeating-linear-gradient(90deg,#1a3727 0 26px,#1e3d2c 26px 52px);color:var(--cream);font:500 16px/1.55 "Sunflower",sans-serif;padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));display:grid;justify-items:center;align-content:start;gap:16px}
+body{margin:0;min-height:100dvh;background:repeating-linear-gradient(90deg,#1a3727 0 26px,#1e3d2c 26px 52px);color:var(--cream);font:400 16px/1.55 "KBody",sans-serif;padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));display:grid;justify-items:center;align-content:start;gap:16px}
 h1{margin:6px 0 0;font:40px/1.1 "Lobster",cursive;color:var(--gold);text-align:center}
-h1 small{display:block;font:16px "Yeon Sung",sans-serif;color:#e8d6a8;margin-top:6px;font-style:normal}
+h1 small{display:block;font:16px "KEuljiro",sans-serif;color:#e8d6a8;margin-top:6px;font-style:normal}
 .ph{width:min(100%,440px);display:grid;place-items:center;min-height:200px}
 .ph img{max-width:100%;max-height:72dvh;display:block;box-shadow:0 12px 28px rgba(0,0,0,.5);-webkit-touch-callout:default}
 .card{width:min(100%,440px);background:var(--cream);color:var(--ink);border-radius:16px;padding:16px 18px;display:grid;gap:10px}
-.card h2{margin:0;font:20px "Yeon Sung",sans-serif;color:var(--red2)}
+.card h2{margin:0;font:20px "KEuljiro",sans-serif;color:var(--red2)}
 .card ol{margin:0;padding-left:20px;display:grid;gap:4px}
-.btn{height:54px;border-radius:12px;border:2px solid var(--gold);background:var(--red);color:var(--cream);font:19px "Yeon Sung",sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 0 var(--red2)}
+.btn{height:54px;border-radius:12px;border:2px solid var(--gold);background:var(--red);color:var(--cream);font:19px "KEuljiro",sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 0 var(--red2)}
 .btn.ghost{background:#fbf6ea;color:var(--red2);box-shadow:none}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .note{font-size:14px;color:#e8d6a8;text-align:center;max-width:440px;margin:0}
