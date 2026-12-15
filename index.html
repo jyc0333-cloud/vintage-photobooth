@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>메리 빈티지 포토부스</title>
 <meta name="description" content="크리스마스 빈티지 네컷 사진관 — 찍고, 고르고, 꾸미고, QR이나 이메일로 받아 가요.">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Playfair+Display:ital,wght@1,700&family=Special+Elite&display=swap">
 <style>
 :root{--green:#1c3a29;--deep:#11261a;--red:#a32a2f;--red2:#741a1f;--gold:#d9b05a;--cream:#f6eedb;--paper:#efe3c6;--ink:#2b2018;--muted:#77664f;--bh:56px;--oh:48px;--top:44px}
 *{box-sizing:border-box;min-width:0}
@@ -298,7 +298,7 @@ body{overflow:auto}
 <script>
 {
 const $=s=>document.querySelector(s);
-const DEFAULT_API='';
+const DEFAULT_API='https://script.google.com/macros/s/AKfycbw086cq8NgaT7zfy03VP5QX30L3FgWdfbTc6Ia_XIrtOPIG_n6D43tyL9jMhJQk68h2/exec';
 const KEY='mvpb.settings.v1';
 const DEF={api:'',shots:6,secs:5,caption:'2026 우리들의 크리스마스',mirror:true,cam:'',idle:90};
 let cfg=load();
