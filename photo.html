@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>메리 빈티지 네컷 · 사진 받기</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--green:#1c3a29;--red:#a32a2f;--red2:#741a1f;--gold:#d9b05a;--cream:#f6eedb;--ink:#2b2018;--muted:#77664f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:repeating-linear-gradient(90deg,#1a3727 0 26px,#1e3d2c 26px 52px);color:var(--cream);font:16px/1.55 "Gowun Batang",serif;padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));display:grid;justify-items:center;align-content:start;gap:16px}
+h1{margin:6px 0 0;font:italic 700 34px/1.1 "Playfair Display",Georgia,serif;color:var(--gold);text-align:center}
+h1 small{display:block;font:700 15px "Gowun Batang",serif;color:#e8d6a8;margin-top:6px;font-style:normal}
+.ph{width:min(100%,440px);display:grid;place-items:center;min-height:200px}
+.ph img{max-width:100%;max-height:72dvh;display:block;box-shadow:0 12px 28px rgba(0,0,0,.5);-webkit-touch-callout:default}
+.card{width:min(100%,440px);background:var(--cream);color:var(--ink);border-radius:16px;padding:16px 18px;display:grid;gap:10px}
+.card h2{margin:0;font-size:18px;color:var(--red2)}
+.card ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.btn{height:54px;border-radius:12px;border:2px solid var(--gold);background:var(--red);color:var(--cream);font:700 17px "Gowun Batang",serif;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 0 var(--red2)}
+.btn.ghost{background:#fbf6ea;color:var(--red2);box-shadow:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:14px;color:#e8d6a8;text-align:center;max-width:440px;margin:0}
+.spin{width:40px;height:40px;border-radius:50%;border:4px solid rgba(246,238,219,.3);border-top-color:var(--gold);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{text-align:center;color:#f3d39a}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<h1>Merry Christmas<small>메리 빈티지 포토부스에서 찍은 네컷 사진이에요</small></h1>
+<div class="ph" id="ph"><div class="spin" aria-label="사진 불러오는 중"></div></div>
+<div class="card">
+  <h2>휴대폰에 저장하는 법</h2>
+  <ol>
+    <li>위 사진을 <b>손가락으로 길게 꾹</b> 눌러요.</li>
+    <li>아이폰은 <b>'사진 앱에 저장'</b>, 갤럭시는 <b>'이미지 저장'</b>을 눌러요.</li>
+    <li>잘 안 되면 아래 <b>원본 내려받기</b>를 눌러요.</li>
+  </ol>
+  <div class="row"><a class="btn" id="dl" href="#">원본 내려받기</a><a class="btn ghost" id="open" href="#">드라이브로 열기</a></div>
+</div>
+<p class="note">이 사진은 7일 뒤 자동으로 지워져요. 오늘 꼭 저장해 주세요.</p>
+<script>
+{
+const raw=(location.hash.slice(1)||new URLSearchParams(location.search).get('id')||'').trim();
+const id=/^[A-Za-z0-9_-]{10,100}$/.test(raw)?raw:'';
+const ph=document.getElementById('ph');
+function fail(t){ph.innerHTML='<p class="err"></p>';ph.firstChild.textContent=t}
+if(!id){fail('사진 주소가 올바르지 않아요. QR을 다시 찍어 주세요.')}
+else{
+  document.getElementById('dl').href='https://drive.google.com/uc?export=download&id='+id;
+  document.getElementById('open').href='https://drive.google.com/file/d/'+id+'/view';
+  const srcs=['https://lh3.googleusercontent.com/d/'+id+'=w1600','https://drive.google.com/thumbnail?id='+id+'&sz=w1600'];
+  let k=0;const img=new Image();img.alt='메리 빈티지 네컷 사진';
+  img.onload=()=>ph.replaceChildren(img);
+  img.onerror=()=>{k++;if(k<srcs.length)img.src=srcs[k];else fail('사진을 불러오지 못했어요. 이미 지워졌거나 아직 올라가는 중일 수 있어요. 아래 "드라이브로 열기"를 눌러 보세요.')};
+  img.src=srcs[0];
+}
+}
+</script>
+</body>
+</html>
