@@ -331,6 +331,13 @@ body::before{content:"";position:fixed;inset:0;z-index:29;pointer-events:none;ba
 .set h2{font-size:24px;color:var(--red2)}
 .set .hint{font-size:13.5px;color:var(--muted);margin-top:4px}
 .set select.inp{appearance:auto}
+.fold{border:2px solid #d4c29c;border-radius:10px;background:#fbf6ea}
+.fold summary{height:var(--oh);display:flex;align-items:center;gap:10px;padding:0 14px;cursor:pointer;list-style:none;font:18px var(--kf),sans-serif;color:var(--ink)}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"▾";margin-left:auto;transition:transform .2s}
+.fold[open] summary::after{transform:rotate(180deg)}
+.fold small{font:500 14px "Sunflower",sans-serif;color:var(--muted)}
+.fold .grp{padding:0 12px 12px}
 .fontgrid{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.fontgrid .opt{font-size:19px}
 @media (max-width:900px),(orientation:portrait){
 body{overflow:auto}
@@ -353,8 +360,10 @@ body{overflow:auto}
       <div class="grp"><label for="setCap">편지 기본 내용</label><input class="inp" id="setCap" maxlength="50" autocomplete="off"></div>
       <div class="grp"><span class="lb">좌우 반전(거울처럼)</span><div class="row" id="setMirror"></div></div>
     </div>
-    <div class="grp"><span class="lb">화면 글꼴 (제목·버튼)</span><div class="row fontgrid" id="setFont"></div></div>
-    <div class="grp"><span class="lb">편지 글씨체 (사진 속 편지)</span><div class="row fontgrid" id="setLFont"></div></div>
+    <details class="fold" id="fontFold"><summary><span>글꼴 바꾸기</span><small id="fontNow"></small></summary>
+      <div class="grp"><span class="lb">화면 글꼴 (제목·버튼)</span><div class="row fontgrid" id="setFont"></div></div>
+      <div class="grp"><span class="lb">편지 글씨체 (사진 속 편지)</span><div class="row fontgrid" id="setLFont"></div></div>
+    </details>
     <div class="two">
       <div class="grp"><label for="setCam">카메라</label><select class="inp" id="setCam"></select></div>
       <div class="grp"><span class="lb">완성 후 처음 화면으로</span><div class="row" id="setIdle"></div></div>
@@ -591,6 +600,7 @@ async function openSet(){setTmp=Object.assign({},cfg);$('#setApi').value=cfg.api
   opts($('#setMirror'),[['1','켜기'],['0','끄기']],cfg.mirror?'1':'0',k=>setTmp.mirror=k==='1');
   opts($('#setFont'),FONTS.map(([f,l])=>[f,`<span style="font-family:'${f}'">${l}</span>`]),cfg.font,k=>{setTmp.font=k;applyFont(k)});
   opts($('#setLFont'),LFONTS.map(([f,l])=>[f,`<span style="font-family:'${f}';font-size:${Math.round(19*(LSC[f]||1))}px">${l}</span>`]),cfg.lfont,k=>{setTmp.lfont=k;applyLFont(k)});
+  const fname=(L,f)=>(L.find(x=>x[0]===f)||[,f])[1];const fNow=()=>$('#fontNow').textContent=`화면 ${fname(FONTS,setTmp.font)} · 편지 ${fname(LFONTS,setTmp.lfont)}`;fNow();$('#setFont').addEventListener('click',()=>setTimeout(fNow));$('#setLFont').addEventListener('click',()=>setTimeout(fNow));$('#fontFold').open=false;
   opts($('#setIdle'),[[60,'60초'],[90,'90초'],[180,'180초']],cfg.idle,k=>setTmp.idle=+k);
   const sel=$('#setCam');sel.innerHTML='<option value="">기본 카메라</option>';
   try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');ds.forEach((d,i)=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||`카메라 ${i+1}`;sel.appendChild(o)})}catch(e){}
