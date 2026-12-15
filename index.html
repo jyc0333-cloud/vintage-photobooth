@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>메리 빈티지 포토부스</title>
 <meta name="description" content="크리스마스 빈티지 네컷 사진관 — 찍고, 고르고, 꾸미고, QR이나 이메일로 받아 가요.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Gaegu:wght@400;700&family=Lobster&family=Special+Elite&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeon+Sung&family=Sunflower:wght@500;700&family=Lobster&family=Special+Elite&display=swap">
 <style>
 :root{--ar:4/3;--sw:clamp(110px,11vw,150px);--green:#1c3a29;--deep:#11261a;--red:#a32a2f;--red2:#741a1f;--gold:#d9b05a;--cream:#f6eedb;--paper:#efe3c6;--ink:#2b2018;--muted:#77664f;--bh:56px;--oh:48px;--top:44px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;overflow:hidden;color:var(--cream);font:16px/1.5 "Gowun Dodum",sans-serif;background:repeating-linear-gradient(90deg,#1a3727 0 30px,#1e3d2c 30px 60px)}
+body{margin:0;overflow:hidden;color:var(--cream);font:500 16px/1.5 "Sunflower",sans-serif;background:repeating-linear-gradient(90deg,#1a3727 0 30px,#1e3d2c 30px 60px)}
 button,input,select{font:inherit;color:inherit}
 h1,h2,h3,p{margin:0}
-.btn{height:var(--bh);padding:0 22px;border-radius:12px;border:2px solid var(--gold);background:var(--red);color:var(--cream);font:19px "Do Hyeon",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 0 var(--red2);transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.btn{height:var(--bh);padding:0 22px;border-radius:12px;border:2px solid var(--gold);background:var(--red);color:var(--cream);font:19px "Yeon Sung",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 0 var(--red2);transition:transform .08s,box-shadow .08s;white-space:nowrap}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2)}
 .btn.ghost{background:transparent;color:var(--gold);box-shadow:none}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .card .btn.ghost{color:var(--red2);border-color:#cdb27a;background:#fbf6ea}
 .row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
 .card{background:var(--cream);color:var(--ink);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.opt{height:var(--oh);border:2px solid #d4c29c;background:#fbf6ea;color:var(--ink);border-radius:10px;font:17px "Do Hyeon",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;white-space:nowrap}
+.opt{height:var(--oh);border:2px solid #d4c29c;background:#fbf6ea;color:var(--ink);border-radius:10px;font:17px "Yeon Sung",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;white-space:nowrap}
 .opt.on{background:var(--green);border-color:var(--green);color:var(--cream)}
-h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3{font-family:"Do Hyeon",sans-serif;font-weight:400}
+h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3{font-family:"Yeon Sung",sans-serif;font-weight:400}
 :focus-visible{outline:3px solid #ffd77a;outline-offset:2px}
 .screen{position:fixed;inset:var(--top) 0 0;display:none;padding:18px clamp(16px,3vw,40px);z-index:1}
 .screen.on{display:grid}
@@ -51,10 +51,10 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
 .steps{list-style:none;margin:0;padding:0}
 .steps li{background:rgba(246,238,219,.08);border:1.5px solid rgba(217,176,90,.45);border-radius:14px;padding:12px 10px;display:grid;justify-items:center;text-align:center;gap:6px;font-size:15px;line-height:1.35}
 .steps b{width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center;font:700 17px "Special Elite",monospace}
-.pick-lay{font:20px "Do Hyeon",sans-serif;color:#f3e3b6;text-align:center;margin-bottom:-6px}
+.pick-lay{font:20px "Yeon Sung",sans-serif;color:#f3e3b6;text-align:center;margin-bottom:-6px}
 .lay-btn{height:86px;justify-content:flex-start;gap:16px;padding:0 20px;text-align:start}
-.lay-btn b{display:block;font:400 24px "Do Hyeon",sans-serif}
-.lay-btn small{display:block;font:15px "Gowun Dodum",sans-serif;color:#f3dcb0}
+.lay-btn b{display:block;font:400 24px "Yeon Sung",sans-serif}
+.lay-btn small{display:block;font:500 15px "Sunflower",sans-serif;color:#f3dcb0}
 .li{display:grid;gap:3px;flex:none;padding:4px;background:var(--cream);border-radius:3px}
 .li i{background:#7d6a4f}
 .li.strip{grid-template-columns:24px;grid-auto-rows:18px;height:auto}
@@ -142,7 +142,7 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
 .cam .vg{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,rgba(30,15,4,.45));pointer-events:none}
 .count{position:absolute;inset:0;display:grid;place-items:center;font:clamp(100px,24vh,220px)/1 "Lobster",cursive;color:#fff6df;text-shadow:0 4px 18px rgba(0,0,0,.6);pointer-events:none}
 .count.pop{animation:pop .9s ease-out}
-.count.small{font:clamp(32px,6.4vh,56px)/1.2 "Do Hyeon",sans-serif}
+.count.small{font:clamp(32px,6.4vh,56px)/1.2 "Yeon Sung",sans-serif}
 @keyframes pop{0%{transform:scale(1.5);opacity:0}25%{transform:scale(1);opacity:1}100%{opacity:.85}}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .flash.on{animation:fl .5s ease-out}
@@ -150,7 +150,7 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
 .cam-msg{position:absolute;inset:0;display:grid;place-content:center;gap:16px;padding:24px;text-align:center;background:rgba(17,38,26,.92);font-size:18px}
 .cam-msg[hidden]{display:none}
 .sh-btns{width:min(100%,560px)}
-.slots{display:grid;grid-template-columns:repeat(2,var(--sw));grid-auto-rows:min-content;gap:10px;align-content:start;padding-top:56px}
+.slots{display:grid;grid-template-columns:repeat(var(--cols,2),var(--sw));grid-auto-rows:min-content;gap:10px;align-content:start;padding-top:56px}
 .slots h3{grid-column:1/-1;font-size:16px;color:#e8d6a8}
 .slot{aspect-ratio:var(--ar);border-radius:8px;border:2px dashed rgba(217,176,90,.5);display:grid;place-items:center;color:rgba(217,176,90,.7);font:700 20px "Special Elite",monospace;overflow:hidden;background:rgba(0,0,0,.15)}
 .slot.now{border:3px solid var(--gold);color:var(--gold);background:rgba(217,176,90,.12)}
@@ -209,7 +209,7 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
 #optFilter canvas{height:64px;width:auto;max-width:100%;border-radius:6px;display:block}
 .two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ta{height:auto;min-height:72px;padding:10px 12px;resize:none;font:20px/1.4 "Gaegu",cursive;font-weight:700}
+.ta{height:auto;min-height:72px;padding:10px 12px;resize:none;font:21px/1.4 "Yeon Sung",cursive;font-weight:400}
 .inp{width:100%;height:var(--oh);border:2px solid #d4c29c;border-radius:10px;background:#fffaf0;padding:0 12px;color:var(--ink);font-size:16px}
 .panel .btn{font-size:17px}
 </style>
@@ -244,7 +244,12 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
 .spin{width:36px;height:36px;border-radius:50%;border:4px solid #e2d3b0;border-top-color:var(--red);animation:sp 1s linear infinite;margin:0 auto 8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .qr .btn{height:44px;font-size:15px;margin-top:8px}
-.doms{gap:6px}
+.doms{gap:6px;margin-top:8px}
+#mOther[hidden],#mSchool[hidden]{display:none}
+.mm .opt{height:40px;font-size:16px}
+.sel3{gap:6px}.sel3 .inp{padding:0 6px;font:500 16px "Sunflower",sans-serif;appearance:auto}
+.addr{font-size:13.5px!important;word-break:break-all;color:var(--muted)!important;min-height:2.9em}
+.addr b{color:var(--red2)}
 .doms .opt{height:40px;font-size:14px;padding:0 4px}
 .msg{min-height:1.45em;font-weight:700}
 .msg.ok{color:#2b6b3d}.msg.err{color:#a32a2f}
@@ -261,9 +266,10 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
     </div>
     <div class="card">
       <h3>이메일로 받기</h3>
-      <p>사진 파일을 첨부해서 보내 드려요.</p>
-      <input class="inp" id="mail" type="email" inputmode="email" placeholder="example@gmail.com" autocomplete="off" aria-label="받을 이메일 주소">
-      <div class="row doms" id="doms"></div>
+      <div class="row mm" id="mailMode"></div>
+      <div id="mSchool"><div class="three sel3"><select class="inp" id="sG" aria-label="학년"></select><select class="inp" id="sC" aria-label="반"></select><select class="inp" id="sN" aria-label="번호"></select></div></div>
+      <div id="mOther" hidden><input class="inp" id="mail" type="email" inputmode="email" placeholder="example@gmail.com" autocomplete="off" aria-label="받을 이메일 주소"><div class="row doms" id="doms"></div></div>
+      <p class="addr" id="addr">학년·반·번호를 고르면 학교 메일 주소가 자동으로 들어가요.</p>
       <button class="btn" id="mailGo">이메일 보내기</button>
       <p class="msg" id="mailMsg" role="status"></p>
     </div>
@@ -345,7 +351,7 @@ addEventListener('resize',()=>{if(cur==='start')fit()});
 
 /* ---------- 시작 화면 ---------- */
 function refreshStart(){document.querySelectorAll('.nShots').forEach(e=>e.textContent=cfg.shots);const c=$('#conn');c.classList.toggle('ok',!!api());c.querySelector('span').textContent=api()?'QR·이메일 연결됨':'QR·이메일 연결 전 (설정에서 연결)'}
-function goStart(){tok++;running=false;stopCam();cache.clear();Object.assign(S,{shots:[],thumbs:[],picked:[],finalData:'',uploadId:null,up:null,lettered:false});$('#mail').value='';mailMsg('');refreshStart();show('start')}
+function goStart(){tok++;running=false;stopCam();cache.clear();Object.assign(S,{shots:[],thumbs:[],picked:[],finalData:'',uploadId:null,up:null,lettered:false});$('#mail').value='';['#sG','#sC','#sN'].forEach(k=>$(k).value='');updAddr();mailMsg('');refreshStart();show('start')}
 document.querySelectorAll('.lay-btn').forEach(b=>b.onclick=()=>enterShoot(b.dataset.lay));
 
 /* ---------- 카메라 ---------- */
@@ -373,7 +379,7 @@ function renderSlots(){$('#slots').style.setProperty('--n',cfg.shots);$('#slots'
 function slots(){return[...$('#slots').querySelectorAll('.slot')]}
 function markSlot(i){slots().forEach((s,j)=>s.classList.toggle('now',j===i))}
 function fillSlot(i,u){const s=slots()[i];s.classList.remove('now');s.classList.add('full');const im=new Image();im.alt=`${i+1}번째 사진`;im.src=u;s.replaceChildren(im)}
-async function enterShoot(lay){if(lay)S.layout=lay;const port=S.layout==='grid';document.documentElement.style.setProperty('--ar',port?'3/4':'4/3');document.documentElement.style.setProperty('--sw',port?'min(100px,7vw,calc((100dvh - 190px)*.1875))':'min(150px,11vw,calc((100dvh - 190px)/3))');tok++;running=false;cache.clear();S.shots=[];S.thumbs=[];renderSlots();const b=$('#shootGo');b.disabled=false;b.textContent=`촬영 시작 · ${cfg.shots}컷`;pill('촬영 준비');countShow('준비되면 촬영 시작!',true);show('shoot');ac();await startCam()}
+async function enterShoot(lay){if(lay)S.layout=lay;const port=S.layout==='grid';document.documentElement.style.setProperty('--ar',port?'3/4':'4/3');document.documentElement.style.setProperty('--sw',port?'min(104px,7.6vw)':'min(150px,11vw,calc((100dvh - 190px)/3))');document.documentElement.style.setProperty('--cols',port?4:2);tok++;running=false;cache.clear();S.shots=[];S.thumbs=[];renderSlots();const b=$('#shootGo');b.disabled=false;b.textContent=`촬영 시작 · ${cfg.shots}컷`;pill('촬영 준비');countShow('준비되면 촬영 시작!',true);show('shoot');ac();await startCam()}
 async function runShoot(){if(running||!stream)return;running=true;const t=++tok;const b=$('#shootGo');b.disabled=true;b.textContent='촬영 중…';
   for(let i=0;i<cfg.shots;i++){pill(`${i+1} / ${cfg.shots}컷`);markSlot(i);
     for(let s=cfg.secs;s>0;s--){if(t!==tok)return;countShow(String(s));beep(s===1?1180:880);await wait(1000)}
@@ -432,7 +438,7 @@ function foot(x,L,c1,mono,paper,accent,reserve){const fs=L.fs,cx=L.W/2;x.textAli
   const C=card(L),pad=24*fs,lh=46*fs;x.save();x.shadowColor='rgba(30,15,5,.35)';x.shadowBlur=12;x.shadowOffsetY=4;x.fillStyle=paper;x.fillRect(C.x,C.y,C.w,C.h);x.restore();
   x.strokeStyle='rgba(150,110,70,.22)';x.lineWidth=1.5;for(let yy=C.y+pad+lh-2*fs;yy<C.y+C.h-pad/2;yy+=lh){x.beginPath();x.moveTo(C.x+pad,yy);x.lineTo(C.x+C.w-pad,yy);x.stroke()}
   x.strokeStyle=accent;x.globalAlpha=.5;x.lineWidth=2;x.strokeRect(C.x+8*fs,C.y+8*fs,C.w-16*fs,C.h-16*fs);x.globalAlpha=1;
-  x.textAlign='left';let y=C.y+pad+lh-6*fs;const ink='#3a2716';x.font=`700 ${36*fs}px "Gaegu", cursive`;
+  x.textAlign='left';let y=C.y+pad+lh-6*fs;const ink='#3a2716';x.font=`${38*fs}px "Yeon Sung", cursive`;
   if(S.to){x.fillStyle=accent;x.fillText('To. '+S.to,C.x+pad,y);y+=lh}
   x.fillStyle=ink;const maxW=C.w-pad*2-(reserve||0),n=(S.to?3:4)-(S.from?0:-0);for(const l of wrap(x,S.caption,maxW,S.from?n:n+1).slice(0,S.from?n:n+1)){x.fillText(l,C.x+pad,y);y+=lh}
   if(S.from){x.textAlign='right';x.fillStyle=accent;x.fillText('From. '+S.from,C.x+C.w-pad,C.y+pad+lh*5-8*fs)}return C}
@@ -479,7 +485,7 @@ async function enterDeco(){if(!S.lettered){S.caption=cfg.caption;S.to='';S.from=
   opts($('#optFilter'),Object.entries(FP).map(([k,f])=>[k,`<canvas data-f="${k}"></canvas>${f.label}`]),S.filter,k=>{S.filter=k;recompose()});
   const fc=document.querySelectorAll('#optFilter canvas');const fw=S.layout==='grid'?90:160,fh=S.layout==='grid'?120:120;fc.forEach(c=>c.style.aspectRatio=S.layout==='grid'?'3/4':'4/3');
   opts($('#optDate'),[['1','켜기'],['0','끄기']],S.date?'1':'0',k=>{S.date=k==='1';recompose()});
-  show('deco');filterThumbs();try{await Promise.race([Promise.all(['60px "Lobster"','56px "Special Elite"','700 30px "Gaegu"'].map(f=>document.fonts.load(f,'Merry Christmas To From 우리들의 크리스마스 고마웠어'))),wait(2500)])}catch(e){}compose()}
+  show('deco');filterThumbs();try{await Promise.race([Promise.all(['60px "Lobster"','56px "Special Elite"','38px "Yeon Sung"'].map(f=>document.fonts.load(f,'Merry Christmas To From 우리들의 크리스마스 고마웠어'))),wait(2500)])}catch(e){}compose()}
 $('#cap').oninput=e=>{S.caption=e.target.value;recompose(150)};
 $('#lTo').oninput=e=>{S.to=e.target.value.trim();recompose(150)};
 $('#lFrom').oninput=e=>{S.from=e.target.value.trim();recompose(150)};
@@ -499,12 +505,20 @@ function qrState(st){const b=$('#qrBox');if(st==='wait'){b.innerHTML='<div><div 
 function upload(){S.uploadId=null;if(!api()){qrState('noapi');S.up=Promise.reject(new Error('noapi'));S.up.catch(()=>{});return}qrState('wait');
   S.up=call({action:'save',image:S.finalData.split(',')[1],name:fname()},90000).then(j=>{S.uploadId=j.id;if(cur==='done')qrState('ok');return j.id}).catch(e=>{if(cur==='done')qrState(e.message);throw e});S.up.catch(()=>{})}
 function mailMsg(t,k){const m=$('#mailMsg');m.textContent=t;m.className='msg'+(k?' '+k:'')}
-async function sendMail(){const to=$('#mail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)){mailMsg('이메일 주소를 다시 확인해 주세요','err');return}
+async function sendMail(){const to=mailTo();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)){mailMsg(mode==='school'?'학년·반·번호를 모두 골라 주세요':'이메일 주소를 다시 확인해 주세요','err');return}
   if(!api()){mailMsg('아직 연결 전이라 보낼 수 없어요','err');return}
   const b=$('#mailGo');b.disabled=true;mailMsg('보내는 중이에요…');
-  try{const id=S.uploadId||await S.up;await call({action:'email',id,to});mailMsg('보냈어요! 메일함(스팸함도) 확인해 주세요','ok');$('#mail').value=''}
+  try{const id=S.uploadId||await S.up;await call({action:'email',id,to});mailMsg('보냈어요! '+to+' 메일함(스팸함도) 확인해 주세요','ok');$('#mail').value=''}
   catch(e){mailMsg(e.message==='noapi'?'아직 연결 전이라 보낼 수 없어요':'보내지 못했어요 · '+e.message,'err')}finally{b.disabled=false}}
 $('#mailGo').onclick=sendMail;
+let mode='school';const pad2=n=>String(n).padStart(2,'0');
+function fillSel(el,label,n){el.innerHTML=`<option value="">${label}</option>`+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}
+fillSel($('#sG'),'학년',3);fillSel($('#sC'),'반',12);fillSel($('#sN'),'번호',40);
+function schoolAddr(){const g=$('#sG').value,c=$('#sC').value,n=$('#sN').value;return g&&c&&n?`26jj16m${g}${pad2(c)}${pad2(n)}@g.jbedu.kr`:''}
+function mailTo(){return mode==='school'?schoolAddr():$('#mail').value.trim()}
+function updAddr(){const a=$('#addr');if(mode!=='school'){a.textContent='';return}const v=schoolAddr();if(v){a.innerHTML='받는 주소: <b></b>';a.querySelector('b').textContent=v}else a.textContent='학년·반·번호를 고르면 학교 메일 주소가 자동으로 들어가요.'}
+['#sG','#sC','#sN'].forEach(k=>$(k).onchange=()=>{updAddr();mailMsg('')});
+opts($('#mailMode'),[['school','학교 이메일'],['other','다른 이메일']],'school',k=>{mode=k;$('#mSchool').hidden=k!=='school';$('#mOther').hidden=k==='school';updAddr();mailMsg('')});
 $('#mail').onkeydown=e=>{if(e.key==='Enter')sendMail()};
 opts($('#doms'),['@gmail.com','@naver.com','@daum.net'].map(d=>[d,d]),'',d=>{const m=$('#mail'),v=m.value.trim();m.value=(v.includes('@')?v.slice(0,v.indexOf('@')):v)+d;[...$('#doms').children].forEach(o=>o.classList.remove('on'));m.focus()});
 function enterDone(){S.finalData=$('#pv').toDataURL('image/jpeg',.9);$('#finalImg').src=S.finalData;mailMsg('');show('done');startIdle();upload()}
