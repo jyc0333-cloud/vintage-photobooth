@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>메리 빈티지 포토부스</title>
 <meta name="description" content="크리스마스 빈티지 네컷 사진관 — 찍고, 고르고, 꾸미고, QR이나 이메일로 받아 가요.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeon+Sung&family=Sunflower:wght@500;700&family=Lobster&family=Special+Elite&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeon+Sung&family=Black+And+White+Picture&family=Gugi&family=Jua&family=Stylish&family=Single+Day&family=Poor+Story&family=Do+Hyeon&family=Sunflower:wght@500;700&family=Lobster&family=Special+Elite&display=swap">
 <style>
-:root{--ar:4/3;--sw:clamp(110px,11vw,150px);--green:#1c3a29;--deep:#11261a;--red:#a32a2f;--red2:#741a1f;--gold:#d9b05a;--cream:#f6eedb;--paper:#efe3c6;--ink:#2b2018;--muted:#77664f;--bh:56px;--oh:48px;--top:44px}
+:root{--kf:"Yeon Sung";--ar:4/3;--sw:clamp(110px,11vw,150px);--green:#1c3a29;--deep:#11261a;--red:#a32a2f;--red2:#741a1f;--gold:#d9b05a;--cream:#f6eedb;--paper:#efe3c6;--ink:#2b2018;--muted:#77664f;--bh:56px;--oh:48px;--top:44px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;overflow:hidden;color:var(--cream);font:500 16px/1.5 "Sunflower",sans-serif;background:repeating-linear-gradient(90deg,#1a3727 0 30px,#1e3d2c 30px 60px)}
 button,input,select{font:inherit;color:inherit}
 h1,h2,h3,p{margin:0}
-.btn{height:var(--bh);padding:0 22px;border-radius:12px;border:2px solid var(--gold);background:var(--red);color:var(--cream);font:19px "Yeon Sung",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 0 var(--red2);transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.btn{height:var(--bh);padding:0 22px;border-radius:12px;border:2px solid var(--gold);background:var(--red);color:var(--cream);font:19px var(--kf),sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 0 var(--red2);transition:transform .08s,box-shadow .08s;white-space:nowrap}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2)}
 .btn.ghost{background:transparent;color:var(--gold);box-shadow:none}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .card .btn.ghost{color:var(--red2);border-color:#cdb27a;background:#fbf6ea}
 .row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
 .card{background:var(--cream);color:var(--ink);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.opt{height:var(--oh);border:2px solid #d4c29c;background:#fbf6ea;color:var(--ink);border-radius:10px;font:17px "Yeon Sung",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;white-space:nowrap}
+.opt{height:var(--oh);border:2px solid #d4c29c;background:#fbf6ea;color:var(--ink);border-radius:10px;font:17px var(--kf),sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;white-space:nowrap}
 .opt.on{background:var(--green);border-color:var(--green);color:var(--cream)}
-h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3{font-family:"Yeon Sung",sans-serif;font-weight:400}
+h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3{font-family:var(--kf),sans-serif;font-weight:400}
 :focus-visible{outline:3px solid #ffd77a;outline-offset:2px}
 .screen{position:fixed;inset:var(--top) 0 0;display:none;padding:18px clamp(16px,3vw,40px);z-index:1}
 .screen.on{display:grid}
@@ -36,6 +36,27 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
 .valance{position:fixed;left:0;right:0;top:0;height:var(--top);z-index:5;background:linear-gradient(transparent 21px,var(--gold) 21px 24px,transparent 24px),repeating-linear-gradient(90deg,#801d22 0,#b3373c 14px,#801d22 28px);-webkit-mask:radial-gradient(circle at 14px 28px,#000 15.5px,transparent 16.5px) 0 0/28px 100% repeat-x,linear-gradient(#000 0 0) 0 0/100% 28px no-repeat;mask:radial-gradient(circle at 14px 28px,#000 15.5px,transparent 16.5px) 0 0/28px 100% repeat-x,linear-gradient(#000 0 0) 0 0/100% 28px no-repeat;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
 </style>
 <div class="valance" aria-hidden="true"></div>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<div class="film" aria-hidden="true"><i></i><i></i></div>
+<style>
+.lights{position:fixed;left:0;right:0;top:30px;height:34px;z-index:4;pointer-events:none;display:flex;justify-content:space-around;padding:0 10px}
+.lights::before{content:"";position:absolute;left:0;right:0;top:4px;height:16px;background:repeating-radial-gradient(ellipse 30px 14px at 26px -2px,transparent 0 12px,#1b2e20 12px 13.5px,transparent 14px) 0 0/52px 16px}
+.lights b{position:relative;width:11px;height:16px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px 3px var(--c);margin-top:12px;animation:glow 1.8s ease-in-out infinite;animation-delay:var(--d)}
+.lights b:nth-child(odd){margin-top:15px}
+.lights b::before{content:"";position:absolute;left:2px;top:-5px;width:7px;height:6px;border-radius:2px;background:#2f3a2c}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.3;box-shadow:0 0 2px 0 var(--c)}}
+body::after{content:"";position:fixed;inset:-60px;z-index:30;pointer-events:none;opacity:.085;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-22px,14px)}40%{transform:translate(18px,-26px)}60%{transform:translate(-12px,30px)}80%{transform:translate(26px,8px)}100%{transform:translate(0,0)}}
+body::before{content:"";position:fixed;inset:0;z-index:29;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(20,8,0,.45) 100%)}
+.film{position:fixed;inset:0;z-index:29;pointer-events:none}
+.film i{position:absolute;top:0;bottom:0;width:1.5px;background:rgba(255,245,220,.16);left:23%;animation:scr 5.3s steps(1) infinite}
+.film i+i{left:71%;width:1px;animation-duration:7.7s;animation-delay:-2s}
+@keyframes scr{0%{opacity:0}12%{opacity:1;left:23%}14%{opacity:0}48%{opacity:1;left:64%}50%{opacity:0}77%{opacity:1;left:38%}79%{opacity:0}}
+.card{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:140px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 5px var(--cream),inset 0 0 0 6.5px rgba(122,90,40,.35)}
+.btn:not(:disabled):hover{transform:translateY(-2px) rotate(-.6deg)}
+.lay-btn{animation:bob 3.2s ease-in-out infinite}.lay-btn+.lay-btn{animation-delay:-1.6s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+</style>
 
 <!-- ========== 시작 화면 ========== -->
 <section id="start" class="screen on">
@@ -43,17 +64,27 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
 #start{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,3vw,48px);align-items:center;max-width:1240px;margin:0 auto;width:100%}
 .s-left{display:grid;gap:clamp(14px,2.6vh,26px)}
 .sign{position:relative;padding:clamp(18px,3.4vh,30px) 34px;border-radius:22px;background:var(--deep);border:3px solid var(--gold);text-align:center}
-.sign::before{content:"";position:absolute;inset:-12px;border-radius:30px;pointer-events:none;--b:radial-gradient(circle,#fff3c4 0 3px,rgba(255,205,110,.55) 4px,transparent 7px);background:var(--b) 0 0/26px 20px repeat-x,var(--b) 0 100%/26px 20px repeat-x,var(--b) 0 0/20px 26px repeat-y,var(--b) 100% 0/20px 26px repeat-y;animation:tw 1.6s steps(2) infinite}
-@keyframes tw{50%{filter:brightness(.65)}}
+.sign::before{content:"";position:absolute;inset:-12px;border-radius:30px;pointer-events:none;--b:radial-gradient(circle,#fff3c4 0 3px,rgba(255,205,110,.55) 4px,transparent 7px);background:var(--b) 0 0/26px 20px repeat-x,var(--b) 0 100%/26px 20px repeat-x,var(--b) 0 0/20px 26px repeat-y,var(--b) 100% 0/20px 26px repeat-y;animation:chase 1.2s steps(2) infinite}
+@keyframes chase{to{background-position:13px 0,-13px 100%,0 13px,100% -13px}}
+.sign h1{animation:flick 7s infinite}
+@keyframes flick{0%,91%,93%,95%,100%{opacity:1;text-shadow:0 2px 0 #6e5218,0 0 18px rgba(255,200,90,.35)}92%,94%{opacity:.55;text-shadow:0 2px 0 #6e5218}}
+.drape{position:fixed;top:0;bottom:0;width:58px;z-index:2;pointer-events:none;background:repeating-linear-gradient(90deg,#6f161b 0,#a5292f 9px,#6f161b 18px);box-shadow:0 0 24px rgba(0,0,0,.6);animation:sway 6s ease-in-out infinite}
+.drape.l{left:0;transform-origin:0 0;border-radius:0 0 60% 0}
+.drape.r{right:0;transform-origin:100% 0;border-radius:0 0 0 60%;animation-delay:-3s}
+.drape::after{content:"";position:absolute;left:0;right:0;top:58%;height:14px;background:linear-gradient(#e7c36a,#a47a2a);border-radius:7px}
+@keyframes sway{0%,100%{transform:skewX(0)}50%{transform:skewX(1.6deg)}}
+.swing{transform-box:fill-box;transform-origin:50% 0;animation:swing 5s ease-in-out infinite}
+.swing.b{animation-duration:6.2s;animation-delay:-2s}
+@keyframes swing{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
 .sign-sub{font-size:clamp(16px,2.2vh,20px);color:#e8d6a8;font-weight:700}
 .sign h1{font:clamp(42px,7.8vh,72px)/1.05 "Lobster",cursive;color:var(--gold);margin-top:6px;text-shadow:0 2px 0 #6e5218}
 .sign h1 small{display:block;font:clamp(22px,3.6vh,32px)/1.2 "Special Elite",monospace;color:var(--cream);margin-top:4px;text-shadow:none}
 .steps{list-style:none;margin:0;padding:0}
 .steps li{background:rgba(246,238,219,.08);border:1.5px solid rgba(217,176,90,.45);border-radius:14px;padding:12px 10px;display:grid;justify-items:center;text-align:center;gap:6px;font-size:15px;line-height:1.35}
 .steps b{width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center;font:700 17px "Special Elite",monospace}
-.pick-lay{font:20px "Yeon Sung",sans-serif;color:#f3e3b6;text-align:center;margin-bottom:-6px}
+.pick-lay{font:20px var(--kf),sans-serif;color:#f3e3b6;text-align:center;margin-bottom:-6px}
 .lay-btn{height:86px;justify-content:flex-start;gap:16px;padding:0 20px;text-align:start}
-.lay-btn b{display:block;font:400 24px "Yeon Sung",sans-serif}
+.lay-btn b{display:block;font:400 24px var(--kf),sans-serif}
 .lay-btn small{display:block;font:500 15px "Sunflower",sans-serif;color:#f3dcb0}
 .li{display:grid;gap:3px;flex:none;padding:4px;background:var(--cream);border-radius:3px}
 .li i{background:#7d6a4f}
@@ -87,6 +118,7 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
   </div>
   <div class="s-foot"><span>사진은 고른 모양에 맞춰 찍혀요</span><span class="chip" id="conn"><i></i><span>QR·이메일 확인 중</span></span></div>
 </div>
+<div class="drape l"></div><div class="drape r"></div>
 <div class="hero-wrap">
 <svg class="hero" viewBox="0 0 440 600" role="img" aria-label="빈티지 크리스마스 네컷 사진 예시">
   <defs>
@@ -106,14 +138,16 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
       <svg x="12" y="387" width="156" height="117"><use href="#sc4"/><rect width="160" height="120" fill="url(#vig)"/><rect width="160" height="120" filter="url(#grain)"/></svg>
     </g>
   </defs>
-  <g transform="translate(36 52) rotate(-8 90 280)">
+  <path d="M-10 40 Q40 58 87 56 Q212 74 337 25 Q395 6 450 12" fill="none" stroke="#c9a46a" stroke-width="2.2"/>
+  <g class="swing b"><g transform="translate(36 52) rotate(-8 90 280)">
     <rect width="180" height="560" fill="#9b2a2e"/>
     <rect x="9" y="9" width="162" height="542" fill="none" stroke="#f6eedb" stroke-opacity=".7" stroke-dasharray="6 5"/>
     <g filter="url(#mono)"><use href="#cells"/></g>
     <g fill="none" stroke="#f6eedb" stroke-width="4"><rect x="10" y="10" width="160" height="121"/><rect x="10" y="135" width="160" height="121"/><rect x="10" y="260" width="160" height="121"/><rect x="10" y="385" width="160" height="121"/></g>
     <text x="90" y="537" text-anchor="middle" font-family="Lobster, cursive" font-size="19" fill="#f6eedb">Merry Christmas</text>
-  </g>
-  <g transform="translate(218 22) rotate(6 90 280)">
+    <rect x="82" y="-16" width="16" height="30" rx="3" fill="#c08f55" stroke="#7a5528"/><rect x="88" y="-16" width="4" height="30" fill="#8a6234"/>
+  </g></g>
+  <g class="swing"><g transform="translate(218 22) rotate(6 90 280)">
     <rect width="180" height="560" fill="#1e3d2b"/>
     <g fill="#f1e4c2" opacity=".9"><rect x="2" y="8" width="7" height="6" rx="1.5"/><rect x="2" y="30" width="7" height="6" rx="1.5"/><rect x="2" y="52" width="7" height="6" rx="1.5"/><rect x="2" y="74" width="7" height="6" rx="1.5"/><rect x="2" y="96" width="7" height="6" rx="1.5"/><rect x="2" y="118" width="7" height="6" rx="1.5"/><rect x="2" y="140" width="7" height="6" rx="1.5"/><rect x="2" y="162" width="7" height="6" rx="1.5"/><rect x="2" y="184" width="7" height="6" rx="1.5"/><rect x="2" y="206" width="7" height="6" rx="1.5"/><rect x="2" y="228" width="7" height="6" rx="1.5"/><rect x="2" y="250" width="7" height="6" rx="1.5"/><rect x="2" y="272" width="7" height="6" rx="1.5"/><rect x="2" y="294" width="7" height="6" rx="1.5"/><rect x="2" y="316" width="7" height="6" rx="1.5"/><rect x="2" y="338" width="7" height="6" rx="1.5"/><rect x="2" y="360" width="7" height="6" rx="1.5"/><rect x="2" y="382" width="7" height="6" rx="1.5"/><rect x="2" y="404" width="7" height="6" rx="1.5"/><rect x="2" y="426" width="7" height="6" rx="1.5"/><rect x="2" y="448" width="7" height="6" rx="1.5"/><rect x="2" y="470" width="7" height="6" rx="1.5"/><rect x="2" y="492" width="7" height="6" rx="1.5"/><rect x="2" y="514" width="7" height="6" rx="1.5"/><rect x="2" y="536" width="7" height="6" rx="1.5"/></g>
     <use href="#cells"/>
@@ -121,7 +155,8 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
     <text x="160" y="497" text-anchor="end" font-family="Special Elite, monospace" font-size="11" fill="#ff9a3c" style="filter:drop-shadow(0 0 2px #ff6a1a)">'26 12 24</text>
     <text x="100" y="535" text-anchor="middle" font-family="Lobster, cursive" font-size="19" fill="#e9c46e">Merry Christmas</text>
     <g transform="translate(18 528) scale(.8)"><path d="M0 0c-6-4-10-1-15-4 2 5 0 8 4 12 2-4 7-4 11-8z" fill="#5d9a68"/><path d="M0 0c6-4 10-1 15-4-2 5 0 8-4 12-2-4-7-4-11-8z" fill="#5d9a68"/><circle cx="-2" cy="-2" r="3" fill="#d63a3a"/><circle cx="3" cy="-3" r="3" fill="#d63a3a"/></g>
-  </g>
+    <rect x="82" y="-16" width="16" height="30" rx="3" fill="#c08f55" stroke="#7a5528"/><rect x="88" y="-16" width="4" height="30" fill="#8a6234"/>
+  </g></g>
 </svg>
 </div>
 <button class="gear" id="gear" aria-label="선생님 설정"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -142,8 +177,16 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
 .cam .vg{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,rgba(30,15,4,.45));pointer-events:none}
 .count{position:absolute;inset:0;display:grid;place-items:center;font:clamp(100px,24vh,220px)/1 "Lobster",cursive;color:#fff6df;text-shadow:0 4px 18px rgba(0,0,0,.6);pointer-events:none}
 .count.pop{animation:pop .9s ease-out}
-.count.small{font:clamp(32px,6.4vh,56px)/1.2 "Yeon Sung",sans-serif}
+.count.small{font:clamp(32px,6.4vh,56px)/1.2 var(--kf),sans-serif}
 @keyframes pop{0%{transform:scale(1.5);opacity:0}25%{transform:scale(1);opacity:1}100%{opacity:.85}}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.leader{position:absolute;inset:0;display:none;pointer-events:none;background:linear-gradient(transparent calc(50% - 1px),rgba(255,248,230,.45) 0 calc(50% + 1px),transparent 0),linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,248,230,.45) 0 calc(50% + 1px),transparent 0)}
+.leader.on{display:block}
+.leader::after,.leader i{content:"";position:absolute;left:50%;top:50%;width:min(62%,46vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
+.leader::after{border:3px solid rgba(255,248,230,.6);box-shadow:0 0 0 16px transparent,0 0 0 19px rgba(255,248,230,.35)}
+.leader i{background:conic-gradient(rgba(40,20,5,.38) var(--a),transparent 0)}
+.leader.on i{animation:sweep 1s linear}
+@keyframes sweep{from{--a:0deg}to{--a:360deg}}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .flash.on{animation:fl .5s ease-out}
 @keyframes fl{0%{opacity:1}100%{opacity:0}}
@@ -155,13 +198,15 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
 .slot{aspect-ratio:var(--ar);border-radius:8px;border:2px dashed rgba(217,176,90,.5);display:grid;place-items:center;color:rgba(217,176,90,.7);font:700 20px "Special Elite",monospace;overflow:hidden;background:rgba(0,0,0,.15)}
 .slot.now{border:3px solid var(--gold);color:var(--gold);background:rgba(217,176,90,.12)}
 .slot.full{border:3px solid var(--cream)}
-.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot img{width:100%;height:100%;object-fit:cover;display:block;animation:drop .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes drop{from{transform:translateY(-40px) rotate(-10deg) scale(1.25);opacity:0}}
 </style>
 <div class="sh-main">
   <div class="topbar"><span class="pill" id="pill">촬영 준비</span><span class="tip">화면 안에 다 같이 들어와요 · 렌즈를 보면 눈이 예쁘게 나와요</span><button class="btn ghost" id="shootHome">처음으로</button></div>
   <div class="cam" id="cam">
     <video id="video" playsinline muted autoplay></video>
     <div class="vg"></div>
+    <div class="leader" id="leader"><i></i></div>
     <div class="count" id="count"></div>
     <div class="flash" id="flash"></div>
     <div class="cam-msg" id="camMsg" hidden><p></p><div class="row"><button class="btn" id="camRetry">다시 시도</button></div></div>
@@ -198,6 +243,10 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
 <style>
 #deco{grid-template-columns:minmax(0,1fr) minmax(400px,560px);gap:clamp(16px,2.4vw,36px);max-width:1280px;margin:0 auto;width:100%}
 .pv-wrap{display:grid;place-items:center;min-height:0}
+.pv-wrap img.dev{animation:dev 3.2s ease-out}
+@keyframes dev{0%{filter:brightness(2.2) sepia(1) contrast(.4) blur(3px);transform:translateY(-24px) rotate(-2deg)}40%{transform:none}100%{filter:none}}
+#deco.on .pv-wrap canvas{animation:slide .8s cubic-bezier(.2,1.2,.4,1)}
+@keyframes slide{from{transform:translateY(-60px);opacity:0}}
 .pv-wrap canvas,.pv-wrap img{max-width:100%;max-height:calc(100dvh - var(--top) - 36px);width:auto;height:auto;display:block;box-shadow:0 14px 30px rgba(0,0,0,.5)}
 .panel{padding:clamp(14px,2.4vh,22px) 22px;display:grid;gap:clamp(8px,1.6vh,14px);align-content:center;align-self:center}
 .panel h2{font-size:24px;color:var(--red2)}
@@ -209,7 +258,7 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
 #optFilter canvas{height:64px;width:auto;max-width:100%;border-radius:6px;display:block}
 .two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ta{height:auto;min-height:72px;padding:10px 12px;resize:none;font:21px/1.4 "Yeon Sung",cursive;font-weight:400}
+.ta{height:auto;min-height:72px;padding:10px 12px;resize:none;font:21px/1.4 var(--kf),cursive;font-weight:400}
 .inp{width:100%;height:var(--oh);border:2px solid #d4c29c;border-radius:10px;background:#fffaf0;padding:0 12px;color:var(--ink);font-size:16px}
 .panel .btn{font-size:17px}
 </style>
@@ -287,6 +336,7 @@ h1,h2,h3,.pill,.lb,.grp label,.sign-sub,.steps li,.head p,.topbar .tip,.slots h3
 .set h2{font-size:24px;color:var(--red2)}
 .set .hint{font-size:13.5px;color:var(--muted);margin-top:4px}
 .set select.inp{appearance:auto}
+.fontgrid{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.fontgrid .opt{font-size:19px}
 @media (max-width:900px),(orientation:portrait){
 body{overflow:auto}
 .screen{position:absolute;min-height:calc(100dvh - var(--top));align-content:start}
@@ -308,6 +358,7 @@ body{overflow:auto}
       <div class="grp"><label for="setCap">편지 기본 내용</label><input class="inp" id="setCap" maxlength="50" autocomplete="off"></div>
       <div class="grp"><span class="lb">좌우 반전(거울처럼)</span><div class="row" id="setMirror"></div></div>
     </div>
+    <div class="grp"><span class="lb">글꼴 (제목·버튼·편지 글씨)</span><div class="row fontgrid" id="setFont"></div></div>
     <div class="two">
       <div class="grp"><label for="setCam">카메라</label><select class="inp" id="setCam"></select></div>
       <div class="grp"><span class="lb">완성 후 처음 화면으로</span><div class="row" id="setIdle"></div></div>
@@ -323,8 +374,11 @@ body{overflow:auto}
 const $=s=>document.querySelector(s);
 const DEFAULT_API='https://script.google.com/macros/s/AKfycbw086cq8NgaT7zfy03VP5QX30L3FgWdfbTc6Ia_XIrtOPIG_n6D43tyL9jMhJQk68h2/exec';
 const KEY='mvpb.settings.v2';
-const DEF={api:'',shots:8,secs:10,caption:'올해도 함께해서 고마웠어. 메리 크리스마스!',mirror:true,cam:'',idle:90};
+const DEF={api:'',shots:8,secs:10,caption:'올해도 함께해서 고마웠어. 메리 크리스마스!',mirror:true,cam:'',idle:90,font:'Yeon Sung'};
 let cfg=load();
+const FONTS=[["Yeon Sung", "연성체"], ["Black And White Picture", "흑백사진"], ["Gugi", "구기체"], ["Jua", "주아체"], ["Stylish", "스타일리시"], ["Single Day", "싱글데이"], ["Poor Story", "푸어스토리"], ["Do Hyeon", "도현체"]];
+function applyFont(f){document.documentElement.style.setProperty('--kf',`"${f}"`)}
+applyFont(cfg.font);
 function load(){try{return Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return Object.assign({},DEF)}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}
 const api=()=>(cfg.api||DEFAULT_API).trim();
@@ -373,7 +427,7 @@ function capture(){const vw=video.videoWidth||1280,vh=video.videoHeight||960,ar=
 /* ---------- 촬영 ---------- */
 let tok=0,running=false;
 function pill(t){$('#pill').textContent=t}
-function countShow(t,small){const c=$('#count');c.className='count'+(small?' small':'');c.textContent=t;if(t!==''){void c.offsetWidth;c.classList.add('pop')}}
+function countShow(t,small){const c=$('#count');c.className='count'+(small?' small':'');c.textContent=t;if(t!==''){void c.offsetWidth;c.classList.add('pop')}const l=$('#leader');l.classList.remove('on');if(t!==''&&!small){void l.offsetWidth;l.classList.add('on')}}
 function flash(){const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
 function renderSlots(){$('#slots').style.setProperty('--n',cfg.shots);$('#slots').innerHTML='<h3>찍힌 사진</h3>'+Array.from({length:cfg.shots},(_,i)=>`<div class="slot">${i+1}</div>`).join('')}
 function slots(){return[...$('#slots').querySelectorAll('.slot')]}
@@ -438,7 +492,7 @@ function foot(x,L,c1,mono,paper,accent,reserve){const fs=L.fs,cx=L.W/2;x.textAli
   const C=card(L),pad=24*fs,lh=46*fs;x.save();x.shadowColor='rgba(30,15,5,.35)';x.shadowBlur=12;x.shadowOffsetY=4;x.fillStyle=paper;x.fillRect(C.x,C.y,C.w,C.h);x.restore();
   x.strokeStyle='rgba(150,110,70,.22)';x.lineWidth=1.5;for(let yy=C.y+pad+lh-2*fs;yy<C.y+C.h-pad/2;yy+=lh){x.beginPath();x.moveTo(C.x+pad,yy);x.lineTo(C.x+C.w-pad,yy);x.stroke()}
   x.strokeStyle=accent;x.globalAlpha=.5;x.lineWidth=2;x.strokeRect(C.x+8*fs,C.y+8*fs,C.w-16*fs,C.h-16*fs);x.globalAlpha=1;
-  x.textAlign='left';let y=C.y+pad+lh-6*fs;const ink='#3a2716';x.font=`${38*fs}px "Yeon Sung", cursive`;
+  x.textAlign='left';let y=C.y+pad+lh-6*fs;const ink='#3a2716';x.font=`${38*fs}px "${cfg.font}", cursive`;
   if(S.to){x.fillStyle=accent;x.fillText('To. '+S.to,C.x+pad,y);y+=lh}
   x.fillStyle=ink;const maxW=C.w-pad*2-(reserve||0),n=(S.to?3:4)-(S.from?0:-0);for(const l of wrap(x,S.caption,maxW,S.from?n:n+1).slice(0,S.from?n:n+1)){x.fillText(l,C.x+pad,y);y+=lh}
   if(S.from){x.textAlign='right';x.fillStyle=accent;x.fillText('From. '+S.from,C.x+C.w-pad,C.y+pad+lh*5-8*fs)}return C}
@@ -485,7 +539,7 @@ async function enterDeco(){if(!S.lettered){S.caption=cfg.caption;S.to='';S.from=
   opts($('#optFilter'),Object.entries(FP).map(([k,f])=>[k,`<canvas data-f="${k}"></canvas>${f.label}`]),S.filter,k=>{S.filter=k;recompose()});
   const fc=document.querySelectorAll('#optFilter canvas');const fw=S.layout==='grid'?90:160,fh=S.layout==='grid'?120:120;fc.forEach(c=>c.style.aspectRatio=S.layout==='grid'?'3/4':'4/3');
   opts($('#optDate'),[['1','켜기'],['0','끄기']],S.date?'1':'0',k=>{S.date=k==='1';recompose()});
-  show('deco');filterThumbs();try{await Promise.race([Promise.all(['60px "Lobster"','56px "Special Elite"','38px "Yeon Sung"'].map(f=>document.fonts.load(f,'Merry Christmas To From 우리들의 크리스마스 고마웠어'))),wait(2500)])}catch(e){}compose()}
+  show('deco');filterThumbs();try{await Promise.race([Promise.all(['60px "Lobster"','56px "Special Elite"',`38px "${cfg.font}"`].map(f=>document.fonts.load(f,'Merry Christmas To From 우리들의 크리스마스 고마웠어'))),wait(2500)])}catch(e){}compose()}
 $('#cap').oninput=e=>{S.caption=e.target.value;recompose(150)};
 $('#lTo').oninput=e=>{S.to=e.target.value.trim();recompose(150)};
 $('#lFrom').oninput=e=>{S.from=e.target.value.trim();recompose(150)};
@@ -521,7 +575,7 @@ function updAddr(){const a=$('#addr');if(mode!=='school'){a.textContent='';retur
 opts($('#mailMode'),[['school','학교 이메일'],['other','다른 이메일']],'school',k=>{mode=k;$('#mSchool').hidden=k!=='school';$('#mOther').hidden=k==='school';updAddr();mailMsg('')});
 $('#mail').onkeydown=e=>{if(e.key==='Enter')sendMail()};
 opts($('#doms'),['@gmail.com','@naver.com','@daum.net'].map(d=>[d,d]),'',d=>{const m=$('#mail'),v=m.value.trim();m.value=(v.includes('@')?v.slice(0,v.indexOf('@')):v)+d;[...$('#doms').children].forEach(o=>o.classList.remove('on'));m.focus()});
-function enterDone(){S.finalData=$('#pv').toDataURL('image/jpeg',.9);$('#finalImg').src=S.finalData;mailMsg('');show('done');startIdle();upload()}
+function enterDone(){S.finalData=$('#pv').toDataURL('image/jpeg',.9);const fi=$('#finalImg');fi.classList.remove('dev');void fi.offsetWidth;fi.classList.add('dev');fi.src=S.finalData;mailMsg('');show('done');startIdle();upload()}
 $('#saveLocal').onclick=()=>{const a=document.createElement('a');a.href=S.finalData;a.download=fname();document.body.appendChild(a);a.click();a.remove()};
 $('#again').onclick=()=>goStart();
 let idleT=0,idleLeft=0;
@@ -536,12 +590,13 @@ async function openSet(){setTmp=Object.assign({},cfg);$('#setApi').value=cfg.api
   opts($('#setShots'),[[4,'4컷'],[6,'6컷'],[8,'8컷']],cfg.shots,k=>setTmp.shots=+k);
   opts($('#setSecs'),[[3,'3초'],[5,'5초'],[10,'10초']],cfg.secs,k=>setTmp.secs=+k);
   opts($('#setMirror'),[['1','켜기'],['0','끄기']],cfg.mirror?'1':'0',k=>setTmp.mirror=k==='1');
+  opts($('#setFont'),FONTS.map(([f,l])=>[f,`<span style="font-family:'${f}'">${l}</span>`]),cfg.font,k=>{setTmp.font=k;applyFont(k)});
   opts($('#setIdle'),[[60,'60초'],[90,'90초'],[180,'180초']],cfg.idle,k=>setTmp.idle=+k);
   const sel=$('#setCam');sel.innerHTML='<option value="">기본 카메라</option>';
   try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');ds.forEach((d,i)=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||`카메라 ${i+1}`;sel.appendChild(o)})}catch(e){}
   sel.value=cfg.cam||'';if(sel.value!==(cfg.cam||''))sel.value='';
   $('#setModal').hidden=false;$('#setApi').focus()}
-function closeSet(keep){if(keep){Object.assign(cfg,setTmp,{api:$('#setApi').value.trim(),caption:$('#setCap').value.trim(),cam:$('#setCam').value});save()}$('#setModal').hidden=true;refreshStart();$('#gear').focus()}
+function closeSet(keep){if(keep){Object.assign(cfg,setTmp,{api:$('#setApi').value.trim(),caption:$('#setCap').value.trim(),cam:$('#setCam').value});save()}$('#setModal').hidden=true;applyFont(cfg.font);refreshStart();$('#gear').focus()}
 $('#gear').onclick=openSet;
 $('#setClose').onclick=()=>closeSet(true);
 $('#setModal').onclick=e=>{if(e.target.id==='setModal')closeSet(false)};
@@ -555,6 +610,8 @@ addEventListener('keydown',e=>{if(!$('#setModal').hidden){if(e.key==='Escape')cl
   if(cur==='start'&&e.key==='Enter'){e.preventDefault();enterShoot('strip')}
   else if(cur==='shoot'&&(e.key===' '||e.key==='Enter')){e.preventDefault();runShoot()}});
 
+function buildLights(){const n=Math.max(12,Math.round(innerWidth/52)),cs=['#ff4b3e','#3fd36b','#ffc24a','#4aa8ff','#ff7ac8'];$('#lights').innerHTML=Array.from({length:n},(_,i)=>`<b style="--c:${cs[i%5]};--d:${-(i%3)*.6}s"></b>`).join('')}
+buildLights();addEventListener('resize',buildLights);
 refreshStart();snowOn();
 }
 </script>
