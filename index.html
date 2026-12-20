@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>세이렌의 포토부스 · 크리스마스의 악몽</title>
+<title>세이렌의 포토부스 · 크리스마스 D-3</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
 <style>
-/* 세이렌의 포토부스 — 방탈출 '크리스마스의 악몽' 팝업북 디자인과 같은 옷 */
+/* 세이렌의 포토부스 — '테이블 방탈출: 크리스마스 D-3' 팝업북 디자인과 같은 옷 */
 :root{--g1:#12302b;--g2:#1d4a3f;--card:#fff8ec;--card2:#f1e6d4;--paper:#fbf3e2;--ink:#2a2438;--sub:#6b6079;--berry:#ff7d92;--berryd:#c8405c;--mint:#8fe0bd;--mintd:#24795a;--gold:#ffd166;--cover:#7d2f3c;--snow:#fff8ec;--pf:'Galmuri11','Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
@@ -183,11 +183,11 @@ function drawBase(x,L,fr,s,team){const F=FRAMES[fr],W=L.W*s,H=L.H*s,strip=L===LA
  x.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<40;i++){const px=((i*137)%L.W)*s,py=((i*311)%L.H)*s;x.fillRect(px,py,4*s,4*s)}
  const fl=['#e8505b','#3fa06a','#f4c542'];x.strokeStyle=F.sub;x.lineWidth=3*s;x.beginPath();x.moveTo(10*s,22*s);x.quadraticCurveTo(W/2,62*s,W-10*s,22*s);x.stroke();
  const nf=strip?9:16;for(let i=0;i<nf;i++){const px=(24+i*(L.W-48)/(nf-1))*s,t=i/(nf-1),py=(22+40*2*t*(1-t)*1.0)*s;x.fillStyle=fl[i%3];x.beginPath();x.moveTo(px-12*s,py);x.lineTo(px+12*s,py);x.lineTo(px,py+26*s);x.closePath();x.fill()}
- x.textAlign='center';x.fillStyle=F.ac;x.font=FONT((strip?20:26)*s,1);x.fillText('CHRISTMAS NIGHTMARE',W/2,(strip?96:110)*s);
+ x.textAlign='center';x.fillStyle=F.ac;x.font=FONT((strip?20:26)*s,1);x.fillText('TABLE ESCAPE · CHRISTMAS D-3',W/2,(strip?96:110)*s);
  x.fillStyle=F.tx;x.font=FONT((strip?30:44)*s,1);x.fillText('세이렌의 포토부스',W/2,(strip?132:160)*s);
  L.cells.forEach(c=>{x.fillStyle='#fff';x.fillRect((c.x-8)*s,(c.y-8)*s,(c.w+16)*s,(c.h+16)*s);x.fillStyle='#2a2438';x.fillRect(c.x*s,c.y*s,c.w*s,c.h*s)});
  const fy=L.cells[3].y+L.cells[3].h;x.fillStyle=F.tx;x.font=FONT((strip?28:40)*s,1);x.fillText(team||'',W/2,(fy+(strip?62:80))*s);
- x.fillStyle=F.sub;x.font=FONT((strip?18:24)*s);x.fillText(today()+' · 세이렌의 초대장',W/2,(fy+(strip?96:122))*s);
+ x.fillStyle=F.sub;x.font=FONT((strip?18:24)*s);x.fillText(today()+' · 크리스마스의 비밀',W/2,(fy+(strip?96:122))*s);
  x.font=`${(strip?34:44)*s}px sans-serif`;x.fillText('🐹 🐱 🐰 🐭 🧜‍♀️',W/2,(fy+(strip?150:180))*s);x.restore()}
 function drawCell(x,src,c,s,filter,mirror){if(!src)return;const sw=src.videoWidth||src.width,sh=src.videoHeight||src.height;if(!sw||!sh)return;const ar=c.w/c.h;let cw=sw,ch=sh,cx=0,cy=0;if(sw/sh>ar){cw=sh*ar;cx=(sw-cw)/2}else{ch=sw/ar;cy=(sh-ch)/2}
  x.save();x.beginPath();x.rect(c.x*s,c.y*s,c.w*s,c.h*s);x.clip();x.filter=FILTERS[filter].f;if(mirror){x.translate((c.x*2+c.w)*s,0);x.scale(-1,1)}x.drawImage(src,cx,cy,cw,ch,c.x*s,c.y*s,c.w*s,c.h*s);x.restore()}
