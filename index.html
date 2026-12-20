@@ -38,7 +38,7 @@ h2.mt{font-size:26px;margin:0 0 8px}
 .btn:active{transform:translateY(2px)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.red{background:var(--berry)}.btn.mint{background:var(--mint)}.btn.ghost{background:var(--card2)}
-.btn.big{font-size:22px;min-height:72px;width:100%}
+.btn.big{font-size:18px;min-height:52px;min-width:220px;display:flex;margin:12px auto 0}
 .btn:focus-visible,.tbtn:focus-visible,.opt:focus-visible,.thumb:focus-visible{outline:3px dashed var(--berryd);outline-offset:4px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 4px 14px}
 .row2 .btn{width:100%}
@@ -51,6 +51,13 @@ h2.mt{font-size:26px;margin:0 0 8px}
 .stage .t1{left:8%}.stage .t2{right:9%;transform:scale(.8);transform-origin:50% 100%}
 @keyframes up{from{transform:scaleY(.05) translateY(10px);opacity:0}}
 .steps{margin:6px 0 0;padding-left:22px;line-height:1.9}
+.steps2{list-style:none;margin:6px 2px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.steps2 li{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 12px;background:#fffaf0;box-shadow:0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink)}
+.steps2 b{flex:none;display:grid;place-items:center;width:32px;height:32px;font-size:17px;color:#fff;background:var(--berryd);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.steps2 span{font-size:15px;line-height:1.4;font-weight:600}.steps2 em{font-style:normal;color:var(--berryd)}.steps2 small{display:block;font-weight:400;font-size:12.5px;opacity:.75}
+.camsw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px 0;font-size:13px;color:#6b6079}.camsw .btn{min-height:40px;font-size:14px;padding:0 14px;width:auto}
+.startw{display:flex;justify-content:center;margin:18px 4px 4px}.startw .btn{min-width:220px;min-height:52px;font-size:18px;padding:0 28px}
+@media(max-width:520px){.steps2{grid-template-columns:1fr}}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;margin:4px 4px 16px}
 .gi{position:relative;border:0;padding:6px 6px 26px;background:#fff;cursor:zoom-in;box-shadow:0 -2px 0 var(--ink),0 2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink),0 5px 0 rgba(0,0,0,.18);transform:rotate(var(--r))}
 .gi img{display:block;width:100%;height:auto}
@@ -63,6 +70,8 @@ h2.mt{font-size:26px;margin:0 0 8px}
 .opt{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;cursor:pointer;padding:12px;background:var(--card2);color:var(--ink);box-shadow:0 0 0 3px var(--ink);font-size:16px}
 .opt.on{background:var(--gold);box-shadow:0 0 0 4px var(--ink),0 6px 0 rgba(0,0,0,.2)}
 .opt i{display:block;width:44px;height:44px;box-shadow:0 0 0 3px var(--ink)}
+.opts.caps{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.opts.caps .opt{min-height:52px;font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;font-style:italic}
+.opt i.shic{display:grid;place-items:center;font-style:normal;font-size:28px;background:#fff8ec}
 .lay{display:grid;gap:4px;width:56px;padding:4px;background:var(--cover)}
 .lay.s4{grid-template-rows:repeat(4,14px);width:34px}
 .lay.g4{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,30px)}
@@ -157,15 +166,15 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let PIN=load('nb_pin','');
-const CFG=Object.assign({shots:6,count:5,mirror:true,video:true,cam:'',sound:true,stk:'none'},load('nb_cfg',{}));
+const CFG=Object.assign({shots:8,count:5,mirror:true,video:true,cam:'',sound:true,stk:'none'},load('nb_cfg',{}));CFG.shots=8;
 const saveCfg=()=>store('nb_cfg',CFG);
 const LAYOUT={grid:{W:1200,H:1800,cells:[[40,190],[620,190],[40,930],[620,930]].map(([x,y])=>({x,y,w:540,h:700})),name:'2×2 네컷'},
   strip:{W:600,H:1800,cells:[0,1,2,3].map(i=>({x:30,y:150+i*363,w:540,h:345})),name:'세로 네컷',ft:[62,96,150,28,18,34]},
- polaroid:{W:1200,H:1800,pol:1,fy:1612,ft:[70,104,154,38,22,32],cells:[[62,196,-3],[598,226,2.6],[74,884,1.8],[586,912,-2.2]].map(([x,y,r],i)=>({x:x+22,y:y+22,w:500,h:540,rot:r,cap:['@date','','','merry christmas, love'][i]})),name:'2×2 폴라로이드'}};
+ polaroid:{W:1200,H:1800,pol:1,fy:1612,ft:[70,104,154,38,22,32],cells:[[62,196,-3],[598,226,2.6],[74,884,1.8],[586,912,-2.2]].map(([x,y,r],i)=>({x:x+22,y:y+22,w:500,h:540,rot:r,cap:['','','','@cap'][i]})),name:'2×2 폴라로이드'}};
 LAYOUT.grid.ft=[56,92,148,38,22,36];
 const FRAMES={red:{name:'빨간 표지',flakes:1,bg:'#7d2f3c',ac:'#ffd166',tx:'#fff8ec',sub:'#ffd6dc'},forest:{name:'눈 숲',flakes:1,bg:'#1d4a3f',ac:'#ffd166',tx:'#fff8ec',sub:'#bfe8d4'},sea:{name:'인어섬',flakes:1,bg:'#17507c',ac:'#ffb7c9',tx:'#fff8ec',sub:'#cdefff'},snow:{name:'하얀 눈',bg:'#fbf3e2',ac:'#c8405c',tx:'#2a2438',sub:'#6b6079'},stars:{name:'별 펀칭',bg:'#2b4a3a',ac:'#ffd166',tx:'#fff8ec',sub:'#f0e2c4',stars:1},plaid:{name:'빨간 체크',bg:'#8a1f2c',ac:'#ffd166',tx:'#fff8ec',sub:'#f3d9b1',pat:'plaid',label:1},gingham:{name:'레드 깅엄',bg:'#fbf6ee',ac:'#c8405c',tx:'#2a2438',sub:'#6b6079',pat:'gingham',label:1},tartan:{name:'그린 타탄',bg:'#1f4d37',ac:'#ffd166',tx:'#fff8ec',sub:'#f3e6c8',pat:'tartan',label:1,ac2:'#1f4d37'},film:{name:'옛날 필름',bg:'#1c1714',ac:'#ff9a3c',tx:'#f4ead6',sub:'#8a7a66',film:1}};
 const FILTERS={none:{name:'원본',f:'none'},warm:{name:'따뜻한 필름',f:'sepia(.32) saturate(1.25) contrast(1.05) brightness(1.03)'},cool:{name:'겨울 밤',f:'saturate(.85) hue-rotate(-12deg) brightness(1.05) contrast(1.05)'},bw:{name:'흑백',f:'grayscale(1) contrast(1.12)'}};
-const B={screen:PIN?'home':'setup',teams:[],q:'',team:null,layout:'grid',frame:'red',filter:'none',shots:[],clips:[],picked:[],running:false,out:null,saved:null,publish:false,gal:[],conn:'wait',quota:null};
+const B={screen:PIN?'home':'setup',teams:[],q:'',team:null,layout:'strip',cap:0,frame:'red',filter:'none',shots:[],clips:[],picked:[],running:false,out:null,saved:null,publish:false,gal:[],conn:'wait',quota:null};
 
 /* ---------- server ---------- */
 async function api(fn,...args){const r=await fetch(API,{method:'POST',body:JSON.stringify({fn,args})});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
@@ -245,7 +254,7 @@ function drawBase(x,L,fr,s,team){const F=FRAMES[fr],W=L.W*s,H=L.H*s,strip=L===LA
 /* polaroid card: white card, tape, caption — drawn tilted around the photo */
 function polCard(x,c,s){x.save();x.translate((c.x+c.w/2)*s,(c.y+c.h/2)*s);x.rotate(c.rot*Math.PI/180);const L=(-c.w/2-22)*s,T=(-c.h/2-22)*s,CW=(c.w+44)*s,CH=(c.h+22+122)*s;
  x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=22*s;x.shadowOffsetY=10*s;x.fillStyle='#fbf8f1';x.fillRect(L,T,CW,CH);x.shadowColor='transparent';applyPaperRect(x,L,T,CW,CH);x.fillStyle='#2a2438';x.fillRect(-c.w/2*s,-c.h/2*s,c.w*s,c.h*s);
- const cap=c.cap==='@date'?(()=>{const d=new Date();return (d.getMonth()+1)+'.'+String(d.getDate()).padStart(2,'0')})():c.cap;if(cap){x.fillStyle='#4a3f38';x.font=`italic ${34*s}px 'Segoe Print','Bradley Hand','Comic Sans MS',cursive`;x.textAlign=c.cap==='@date'?'left':'center';x.fillText(cap,c.cap==='@date'?L+34*s:0,T+CH-46*s)}x.restore()}
+ const cap=c.cap==='@cap'?(CAPS[B.cap]||''):c.cap;if(cap){x.fillStyle='#4a3f38';x.font=`italic ${34*s}px 'Segoe Print','Bradley Hand','Comic Sans MS',cursive`;x.textAlign='center';x.fillText(cap,0,T+CH-46*s)}x.restore()}
 function applyPaperRect(x,X,Y,W,H){const t=paperTex(256,256);x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.globalCompositeOperation='multiply';x.globalAlpha=.35;x.drawImage(t,X,Y,W,H);x.restore()}
 
 /* ---------- vintage paper texture (made once, laid over every frame) ---------- */
@@ -264,50 +273,55 @@ function starPunch(x,L,s){let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/214748
  x.fillStyle='rgba(255,248,236,.75)';x.font=FONT(18*s,0);x.textAlign='center';for(let i=0;i<Math.round(n/6);i++){const wx=rnd()*W,wy=30+rnd()*(H-60);if(!txt(wy))x.fillText('wish',wx*s,wy*s)}x.restore()}
 /* shaped frames for the 1x4 strip (magnet-frame style): santa hat · snowman · stamp tree · ribbon */
 const SHAPE={
- santa:{name:'산타 모자',cells:[0,1,2,3].map(i=>({x:140,y:400,w:320,h:262})).map((c,i)=>({...c,y:400+i*282})),draw(x,s){
-  x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=22*s;x.shadowOffsetY=10*s;x.fillStyle='#fff';x.beginPath();x.moveTo(96*s,360*s);x.lineTo(504*s,360*s);x.lineTo(504*s,1520*s);x.arc(300*s,1520*s,204*s,0,Math.PI);x.closePath();x.fill();x.restore();
-  x.save();x.beginPath();x.moveTo(96*s,360*s);x.lineTo(504*s,360*s);x.lineTo(504*s,1520*s);x.arc(300*s,1520*s,204*s,0,Math.PI);x.closePath();x.clip();pat(x,'gingham',0,0,600*s,1800*s,s*.6);
-  x.fillStyle='#fbf6ec';x.beginPath();x.moveTo(122*s,384*s);x.lineTo(478*s,384*s);x.lineTo(478*s,1515*s);x.arc(300*s,1515*s,178*s,0,Math.PI);x.closePath();x.fill();x.restore();
-  x.save();x.translate(300*s,372*s);drawSantaHat(x,430*s,11,1);x.restore();
-  const dc=['#e8505b','#3fa06a','#f4c542','#5a9bd4'];for(let i=0;i<4;i++){x.font=`${22*s}px ${EMOJI}`;}return 1585}},
- snowman:{name:'눈사람',cells:[0,1,2,3].map(i=>({x:180,y:470+i*248,w:240,h:214})),draw(x,s){const balls=[[300,262,120,120],[300,640,205,230],[300,1040,222,250],[300,1470,246,286]];
+ santa:{name:'산타 모자',cells:[0,1,2,3].map(i=>({x:80,y:392+i*296,w:440,h:281})),draw(x,s){
+  x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=22*s;x.shadowOffsetY=10*s;x.fillStyle='#fff';x.beginPath();x.moveTo(40*s,360*s);x.lineTo(560*s,360*s);x.lineTo(560*s,1560*s);x.ellipse(300*s,1560*s,260*s,170*s,0,0,Math.PI);x.closePath();x.fill();x.restore();
+  x.save();x.beginPath();x.moveTo(40*s,360*s);x.lineTo(560*s,360*s);x.lineTo(560*s,1560*s);x.ellipse(300*s,1560*s,260*s,170*s,0,0,Math.PI);x.closePath();x.clip();pat(x,'gingham',0,0,600*s,1800*s,s*.6);
+  x.fillStyle='#fbf6ec';x.beginPath();x.moveTo(62*s,382*s);x.lineTo(538*s,382*s);x.lineTo(538*s,1556*s);x.ellipse(300*s,1556*s,238*s,150*s,0,0,Math.PI);x.closePath();x.fill();x.restore();
+  x.save();x.translate(300*s,372*s);drawSantaHat(x,470*s,11,1);x.restore();
+  const dc=['#e8505b','#3fa06a','#f4c542','#5a9bd4'];for(let i=0;i<4;i++){x.font=`${22*s}px ${EMOJI}`;}return 1640}},
+ snowman:{name:'눈사람',cells:[0,1,2,3].map(i=>({x:110,y:470+i*259,w:380,h:243})),draw(x,s){const balls=[[300,262,120,120],[300,600,280,250],[300,990,290,260],[300,1400,295,280]];
   const body=()=>{x.beginPath();balls.forEach(([cx,cy,rx,ry])=>{x.moveTo((cx+rx)*s,cy*s);x.ellipse(cx*s,cy*s,rx*s,ry*s,0,0,7)})};
   x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=24*s;x.shadowOffsetY=10*s;x.fillStyle='#fbfdff';body();x.fill('nonzero');x.restore();
   x.save();body();x.clip('nonzero');balls.forEach(([cx,cy,rx,ry])=>{const g=x.createRadialGradient((cx-rx*.35)*s,(cy-ry*.4)*s,rx*.1*s,cx*s,cy*s,Math.max(rx,ry)*1.05*s);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.7,'rgba(210,222,236,.18)');g.addColorStop(1,'rgba(160,178,200,.55)');x.fillStyle=g;x.beginPath();x.ellipse(cx*s,cy*s,rx*s,ry*s,0,0,7);x.fill()});
   x.fillStyle='rgba(200,215,235,.5)';const r=RNG(4);for(let i=0;i<220;i++){x.beginPath();x.arc(r()*600*s,r()*1800*s,(1+r()*2.2)*s,0,7);x.fill()}x.restore();
-  x.strokeStyle='#6b4423';x.lineCap='round';x.lineWidth=9*s;[[-1,96,640],[1,504,640]].forEach(([d,ax,ay])=>{x.beginPath();x.moveTo(ax*s,ay*s);x.lineTo((ax+d*80)*s,(ay-70)*s);x.stroke();x.lineWidth=6*s;x.beginPath();x.moveTo((ax+d*48)*s,(ay-42)*s);x.lineTo((ax+d*86)*s,(ay-30)*s);x.stroke();x.lineWidth=9*s});
+  x.strokeStyle='#6b4423';x.lineCap='round';x.lineWidth=9*s;[[-1,40,520],[1,560,520]].forEach(([d,ax,ay])=>{x.beginPath();x.moveTo(ax*s,ay*s);x.lineTo((ax+d*30)*s,(ay-110)*s);x.stroke();x.lineWidth=6*s;x.beginPath();x.moveTo((ax+d*18)*s,(ay-66)*s);x.lineTo((ax+d*36)*s,(ay-60)*s);x.stroke();x.lineWidth=9*s});
   x.save();x.beginPath();x.moveTo(150*s,365*s);x.quadraticCurveTo(300*s,410*s,450*s,365*s);x.lineTo(455*s,405*s);x.quadraticCurveTo(300*s,452*s,145*s,405*s);x.closePath();x.moveTo(370*s,390*s);x.lineTo(420*s,520*s);x.lineTo(370*s,530*s);x.lineTo(340*s,400*s);x.closePath();x.clip();pat(x,'tartan',0,0,600*s,1800*s,s*.35);x.restore();
   const eye=(cx)=>{x.fillStyle='#2a2430';x.beginPath();x.arc(cx*s,238*s,12*s,0,7);x.fill();x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc((cx-4)*s,234*s,3.5*s,0,7);x.fill()};eye(258);eye(342);
   x.fillStyle='rgba(255,140,150,.45)';[[232,282],[368,282]].forEach(([a,b])=>{x.beginPath();x.ellipse(a*s,b*s,18*s,11*s,0,0,7);x.fill()});
   const ng=x.createLinearGradient(300*s,266*s,385*s,280*s);ng.addColorStop(0,'#ff9a3c');ng.addColorStop(1,'#d9601a');x.fillStyle=ng;x.beginPath();x.moveTo(296*s,258*s);x.quadraticCurveTo(350*s,268*s,392*s,282*s);x.quadraticCurveTo(350*s,288*s,296*s,292*s);x.closePath();x.fill();
   x.fillStyle='#2a2430';[[270,316],[290,324],[310,324],[330,316]].forEach(([a,b])=>{x.beginPath();x.arc(a*s,b*s,4.5*s,0,7);x.fill()});
   const hg=x.createLinearGradient(220*s,0,380*s,0);hg.addColorStop(0,'#3a3240');hg.addColorStop(.5,'#1a161f');hg.addColorStop(1,'#09070c');x.fillStyle=hg;rr(x,228*s,40*s,144*s,118*s,10*s);x.fill();rr(x,196*s,148*s,208*s,24*s,12*s);x.fill();
-  x.fillStyle='#c8303f';x.fillRect(228*s,120*s,144*s,24*s);holly(x,360*s,128*s,30*s,Math.PI*1.1);return 1560}},
- stamp:{name:'우표 트리',cells:[0,1,2,3].map(i=>({x:158,y:330+i*292,w:284,h:262})),draw(x,s){
+  x.fillStyle='#c8303f';x.fillRect(228*s,120*s,144*s,24*s);holly(x,360*s,128*s,30*s,Math.PI*1.1);return 1600}},
+ stamp:{name:'우표 트리',cells:[0,1,2,3].map(i=>({x:78,y:330+i*300,w:444,h:284})),draw(x,s){
   const tg=x.createLinearGradient(250*s,0,350*s,0);tg.addColorStop(0,'#8a5a2b');tg.addColorStop(.5,'#a8743d');tg.addColorStop(1,'#6b4423');x.fillStyle=tg;x.fillRect(255*s,1630*s,90*s,120*s);
-  x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=20*s;x.shadowOffsetY=10*s;const gg=x.createLinearGradient(0,280*s,0,1640*s);gg.addColorStop(0,'#3d8a5a');gg.addColorStop(1,'#1f5a3a');x.fillStyle=gg;x.fillRect(110*s,280*s,380*s,1360*s);x.restore();
-  pat(x,'gingG',130*s,300*s,340*s,1320*s,s*.5);x.fillStyle='rgba(31,90,58,.55)';x.fillRect(130*s,300*s,340*s,1320*s);
-  x.fillStyle='#d9d6d0';for(let y=292;y<1640;y+=26){x.beginPath();x.arc(110*s,y*s,9*s,0,7);x.fill();x.beginPath();x.arc(490*s,y*s,9*s,0,7);x.fill()}for(let xx=122;xx<490;xx+=26){x.beginPath();x.arc(xx*s,1640*s,9*s,0,7);x.fill();x.beginPath();x.arc(xx*s,280*s,9*s,0,7);x.fill()}
-  const oc=['#e8233d','#f4c542','#5ec2ff','#ff9ad5'];for(let i=0;i<10;i++){const ox=i%2?470:130,oy=330+i*130,c=oc[i%4],g=x.createRadialGradient((ox-4)*s,(oy-5)*s,1,ox*s,oy*s,13*s);g.addColorStop(0,'#fff');g.addColorStop(.3,c);g.addColorStop(1,c);x.fillStyle=g;x.beginPath();x.arc(ox*s,oy*s,12*s,0,7);x.fill()}
-  x.save();x.translate(300*s,276*s);drawSantaHat(x,310*s,21,-1);x.restore();return 1520}},
- bow:{name:'리본',cells:[0,1,2,3].map(i=>({x:130,y:292+i*312,w:340,h:288})),draw(x,s){
+  x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=20*s;x.shadowOffsetY=10*s;const gg=x.createLinearGradient(0,280*s,0,1640*s);gg.addColorStop(0,'#3d8a5a');gg.addColorStop(1,'#1f5a3a');x.fillStyle=gg;x.fillRect(40*s,280*s,520*s,1360*s);x.restore();
+  pat(x,'gingG',60*s,300*s,480*s,1320*s,s*.5);x.fillStyle='rgba(31,90,58,.55)';x.fillRect(60*s,300*s,480*s,1320*s);
+  x.fillStyle='#d9d6d0';for(let y=292;y<1640;y+=26){x.beginPath();x.arc(40*s,y*s,9*s,0,7);x.fill();x.beginPath();x.arc(560*s,y*s,9*s,0,7);x.fill()}for(let xx=52;xx<560;xx+=26){x.beginPath();x.arc(xx*s,1640*s,9*s,0,7);x.fill();x.beginPath();x.arc(xx*s,280*s,9*s,0,7);x.fill()}
+  const oc=['#e8233d','#f4c542','#5ec2ff','#ff9ad5'];for(let i=0;i<10;i++){const ox=i%2?548:52,oy=330+i*130,c=oc[i%4],g=x.createRadialGradient((ox-4)*s,(oy-5)*s,1,ox*s,oy*s,13*s);g.addColorStop(0,'#fff');g.addColorStop(.3,c);g.addColorStop(1,c);x.fillStyle=g;x.beginPath();x.arc(ox*s,oy*s,12*s,0,7);x.fill()}
+  x.save();x.translate(300*s,276*s);drawSantaHat(x,380*s,21,-1);x.restore();return 1562}},
+ bow:{name:'리본',cells:[0,1,2,3].map(i=>({x:74,y:292+i*312,w:452,h:289})),draw(x,s){
   const wg=x.createLinearGradient(0,1620*s,0,1720*s);wg.addColorStop(0,'#d8b48a');wg.addColorStop(1,'#a77d52');x.fillStyle=wg;rr(x,160*s,1620*s,280*s,96*s,8*s);x.fill();
-  x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=20*s;x.shadowOffsetY=10*s;x.fillStyle='#1f4d37';x.fillRect(96*s,220*s,408*s,1410*s);x.restore();pat(x,'tartan',96*s,220*s,408*s,1410*s,s*.55);
-  x.strokeStyle='#e2c27a';x.lineWidth=3*s;x.strokeRect(108*s,232*s,384*s,1386*s);x.save();x.translate(300*s,222*s);satinBow(x,120*s);x.restore();return 1545}}};
+  x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=20*s;x.shadowOffsetY=10*s;x.fillStyle='#1f4d37';x.fillRect(40*s,220*s,520*s,1410*s);x.restore();pat(x,'tartan',40*s,220*s,520*s,1410*s,s*.55);
+  x.strokeStyle='#e2c27a';x.lineWidth=3*s;x.strokeRect(52*s,232*s,496*s,1386*s);x.save();x.translate(300*s,222*s);satinBow(x,120*s);x.restore();return 1545}}};
 Object.keys(SHAPE).forEach(k=>{FRAMES['sh_'+k]={name:SHAPE[k].name,bg:'#d9d6d0',ac:'#c8405c',tx:'#2a2438',sub:'#6b6079',shape:k}});
 const cellsOf=(L,fr)=>{const F=FRAMES[fr];return F&&F.shape&&L===LAYOUT.strip?SHAPE[F.shape].cells:L.cells};
 const frameOk=(k,lay)=>!FRAMES[k].shape||lay==='strip';
+const CAPS=['merry christmas, love','Merry Christmas!','Happy Holidays ♥','Let it snow ❄','Jingle all the way ♪','Christmas with friends','Warm hugs & cocoa ☕','Make a wish ★',''];
+const capOpts=()=>B.layout!=='polaroid'?'':`<p class="kick">✍️ 폴라로이드 문구</p><div class="opts caps">${CAPS.map((t,i)=>`<button class="opt ${B.cap===i?'on':''}" data-act="capPick" data-k="${i}">${t?esc(t):'문구 없음'}</button>`).join('')}</div>`;
+const SHAPEIC={santa:'🎅',snowman:'⛄',stamp:'📮',bow:'🎀'};
+const frameOpts=()=>{const ks=Object.keys(FRAMES).filter(k=>frameOk(k,B.layout)),sh=ks.filter(k=>FRAMES[k].shape),pl=ks.filter(k=>!FRAMES[k].shape);const btn=k=>`<button class="opt ${B.frame===k?'on':''}" data-act="frame" data-k="${k}">${FRAMES[k].shape?`<i class="shic">${SHAPEIC[FRAMES[k].shape]||'✨'}</i>`:`<i style="background:${FRAMES[k].bg}"></i>`}${FRAMES[k].name}</button>`;
+ return (sh.length?`<p class="kick">✨ 세로 네컷 전용 프레임</p><div class="opts">${sh.map(btn).join('')}</div>`:'')+`<p class="kick">🎨 사진 프레임</p><div class="opts">${pl.map(btn).join('')}</div>`};
 function shapeBase(x,L,F,s,team){const W=L.W*s,H=L.H*s;x.save();const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#e9e7e3');bg.addColorStop(1,'#c4c1bb');x.fillStyle=bg;x.fillRect(0,0,W,H);x.globalAlpha=.3;x.strokeStyle='#ffffff';const r=RNG(9);for(let i=0;i<90;i++){const px=r()*W;x.lineWidth=(.5+r()*2)*s;x.beginPath();x.moveTo(px,0);x.lineTo(px+(r()-.5)*6*s,H);x.stroke()}x.globalAlpha=1;
  x.fillStyle='rgba(255,255,255,.85)';const r2=RNG(3);for(let i=0;i<10;i++){const px=r2()*W,py=r2()*H,g=x.createRadialGradient(px-3*s,py-3*s,1,px,py,9*s);g.addColorStop(0,'#fff');g.addColorStop(1,'#cfcac2');x.fillStyle=g;x.beginPath();x.arc(px,py,9*s,0,7);x.fill()}
  const fy=SHAPE[F.shape].draw(x,s);SHAPE[F.shape].cells.forEach(c=>{x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=8*s;x.shadowOffsetY=3*s;x.fillStyle='#fffdf7';x.fillRect((c.x-6)*s,(c.y-6)*s,(c.w+12)*s,(c.h+12)*s);x.restore();x.fillStyle='#2a2438';x.fillRect(c.x*s,c.y*s,c.w*s,c.h*s)});
- const dark=false;if(F.shape==='stamp'||F.shape==='bow'){x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=8*s;x.fillStyle='#fbf6ec';rr(x,170*s,(fy-18)*s,260*s,76*s,12*s);x.fill();x.restore()}x.textAlign='center';x.fillStyle=dark?'#fff8ec':'#2a2438';x.font=FONT(26*s,1);x.fillText(team||'',W/2,(fy+16)*s);x.fillStyle=dark?'#f3e6c8':'#6b6079';x.font=FONT(16*s);x.fillText(today()+' · 크리스마스 D-3',W/2,(fy+46)*s);x.restore();applyPaper(x,W,H,.28)}
+ const dark=F.shape==='stamp'||F.shape==='bow';x.textAlign='center';if(dark){x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=6*s;x.shadowOffsetY=2*s}x.fillStyle=dark?'#fff8ec':'#2a2438';x.font=FONT(26*s,1);x.fillText(team||'',W/2,(fy+16)*s);x.fillStyle=dark?'#f3e6c8':'#6b6079';x.font=FONT(16*s);x.fillText(today()+' · 크리스마스 D-3',W/2,(fy+46)*s);x.restore();applyPaper(x,W,H,.28)}
 
 
 function drawCell(x,src,c,s,filter,mirror){if(!src)return;const sw=src.videoWidth||src.width,sh=src.videoHeight||src.height;if(!sw||!sh)return;const ar=c.w/c.h;let cw=sw,ch=sh,cx=0,cy=0;if(sw/sh>ar){cw=sh*ar;cx=(sw-cw)/2}else{ch=sw/ar;cy=(sh-ch)/2}
   x.save();x.translate((c.x+c.w/2)*s,(c.y+c.h/2)*s);if(c.rot)x.rotate(c.rot*Math.PI/180);x.beginPath();x.rect(-c.w/2*s,-c.h/2*s,c.w*s,c.h*s);x.clip();x.filter=FILTERS[filter].f;if(mirror)x.scale(-1,1);x.drawImage(src,cx,cy,cw,ch,-c.w/2*s,-c.h/2*s,c.w*s,c.h*s);x.restore()}
 const dstamp=()=>{const d=new Date();return "'"+String(d.getFullYear()).slice(2)+' '+String(d.getMonth()+1).padStart(2,'0')+' '+String(d.getDate()).padStart(2,'0')};
 const vfDate=()=>{const d=new Date(),M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];return `${M[d.getMonth()]}.${String(d.getDate()).padStart(2,'0')} '${String(d.getFullYear()).slice(2)} &nbsp;${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
-function stampCell(x,c,s){if(c.cap!==undefined)return;const t=dstamp();x.save();x.translate((c.x+c.w/2)*s,(c.y+c.h/2)*s);if(c.rot)x.rotate(c.rot*Math.PI/180);x.font=FONT(Math.max(16,c.w*.05)*s,1);x.textAlign='right';x.textBaseline='bottom';x.shadowColor='rgba(255,120,30,.9)';x.shadowBlur=8*s;x.fillStyle='#ff9a3c';x.fillText(t,(c.w/2-14)*s,(c.h/2-10)*s);x.restore()}
+function stampCell(x,c,s){const t=dstamp();x.save();x.translate((c.x+c.w/2)*s,(c.y+c.h/2)*s);if(c.rot)x.rotate(c.rot*Math.PI/180);x.font=FONT(Math.max(16,c.w*.05)*s,1);x.textAlign='right';x.textBaseline='bottom';x.shadowColor='rgba(255,120,30,.9)';x.shadowBlur=8*s;x.fillStyle='#ff9a3c';x.fillText(t,(c.w/2-14)*s,(c.h/2-10)*s);x.restore()}
 function compose(srcs,s){const L=LAYOUT[B.layout],c=document.createElement('canvas');c.width=L.W*s;c.height=L.H*s;const x=c.getContext('2d');drawBase(x,L,B.frame,s,B.team?B.team.name:'우리 팀');
  cellsOf(L,B.frame).forEach((cell,i)=>{if(srcs[i]){drawCell(x,srcs[i],cell,s,B.filter,CFG.mirror);stampCell(x,cell,s)}else{x.fillStyle='rgba(255,255,255,.08)';x.fillRect(cell.x*s,cell.y*s,cell.w*s,cell.h*s);x.fillStyle='rgba(255,255,255,.5)';x.textAlign='center';x.font=FONT(40*s,1);x.fillText(String(i+1),(cell.x+cell.w/2)*s,(cell.y+cell.h/2+14)*s)}});return c}
 /* ---------- face stickers: santa hat · rudolph (MediaPipe face detector, loaded only when used) ---------- */
@@ -388,11 +402,19 @@ function fxComp(){const v=$('#video');if(!v||!v.videoWidth)return null;const k=M
 
 
 /* ---------- camera ---------- */
-let stream=null;
-async function startCam(){stopCam();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return camErr('이 브라우저에서는 카메라를 쓸 수 없어요. 크롬이나 엣지로 열어 주세요.');
- try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:Object.assign({width:{ideal:1920},height:{ideal:1080}},CFG.cam?{deviceId:{exact:CFG.cam}}:{facingMode:'user'})})}
+let stream=null,camLabel='';
+const VIRT=/virtual|eshare|obs|snap ?camera|manycam|droidcam|xsplit|nvidia broadcast|mmhmm|camo|epoccam|ndi|splitcam|vcam/i;
+async function camList(){try{return (await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput')}catch(e){return []}}
+async function pickCam(){if(CFG.cam)return CFG.cam;const l=await camList();const real=l.filter(d=>d.label&&!VIRT.test(d.label));return real.length?real[0].deviceId:''}
+let camBusy=null;
+function startCam(){if(camBusy)return camBusy;camBusy=startCam0().finally(()=>{camBusy=null});return camBusy}
+async function startCam0(){stopCam();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return camErr('이 브라우저에서는 카메라를 쓸 수 없어요. 크롬이나 엣지로 열어 주세요.');
+ const want=await pickCam();
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:Object.assign({width:{ideal:1920},height:{ideal:1080}},want?{deviceId:{exact:want}}:{facingMode:'user'})});
+  const tr=stream.getVideoTracks()[0];if(!want&&tr&&VIRT.test(tr.label||'')){const real=(await camList()).filter(d=>d.label&&!VIRT.test(d.label));if(real.length){stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{width:{ideal:1920},height:{ideal:1080},deviceId:{exact:real[0].deviceId}}})}}
+  camLabel=(stream.getVideoTracks()[0]||{}).label||''}
  catch(e){if(CFG.cam){CFG.cam='';saveCfg();return startCam()}return camErr(e&&e.name==='NotAllowedError'?'카메라 권한이 막혀 있어요. 주소창 왼쪽 자물쇠 아이콘에서 카메라를 허용한 뒤 다시 시도해 주세요.':'카메라를 찾지 못했어요. 다른 프로그램이 카메라를 쓰고 있지 않은지 확인해 주세요.')}
- const v=$('#video');if(!v){stopCam();return false}v.srcObject=stream;try{await v.play()}catch(e){}if(!v.videoWidth)await new Promise(r=>{v.onloadedmetadata=r;setTimeout(r,3000)});return true}
+ const v=$('#video');if(!v){stopCam();return false}v.srcObject=stream;try{await v.play()}catch(e){}if(!v.videoWidth)await new Promise(r=>{v.onloadedmetadata=r;setTimeout(r,3000)});const n=$('#camname');if(n)n.textContent=camLabel?'📷 '+camLabel.replace(/\s*\([0-9a-f:]+\)$/i,''):'';return true}
 function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 function camErr(m){const e=$('#camerr');if(e){e.hidden=false;e.querySelector('p').textContent=m}const b=$('#goShoot');if(b)b.disabled=true;return false}
 function grab(){const v=$('#video'),c=document.createElement('canvas');const sc=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);const gx=c.getContext('2d');gx.drawImage(v,0,0,c.width,c.height);drawStickers(gx,FX.faces,sc,c.width,c.height);return c}
@@ -440,8 +462,8 @@ V.setup=()=>`<div class="top"><span class="chip">📸 세이렌의 포토부스<
  `<p class="kick">🔑 운영위원 PIN</p><section class="box"><input id="pin" class="inp" type="password" inputmode="numeric" maxlength="8" placeholder="운영위원 PIN" autocomplete="off" aria-label="운영위원 PIN"><p class="msg bad" id="pmsg"></p><button class="btn red big" data-act="setPin">연결하기 ▶</button></section>`,true);
 V.home=()=>topbar()+book(`<div class="spy" aria-hidden="true"><div class="scam"><i class="lens"></i><i class="led"></i></div><div class="snote">너희 얼굴,<br>잘 기억해 둘게.<br><b>— S</b></div></div>
  <p class="kick">📼 프롤로그 이전 · 12월 24일 밤</p><h2 class="mt">누군가 우릴 지켜보고 있어…</h2><p class="story">방탈출 입장을 기다리던 그때, 구석의 낡은 카메라에 <b class="redt">빨간 불</b>이 깜빡였다.<br>렌즈가 우리를 따라 천천히 돌아간다. 카메라 아래엔 젖은 쪽지 한 장…<br>세이렌이 우리 얼굴을 먼저 기억하기 전에, <b>우리가 먼저 찍어 남겨 두자!</b></p>
- <ol class="steps"><li>우리 팀 이름 고르기</li><li>사진 모양 고르기</li><li>${CFG.shots}번 찍고 마음에 드는 4장 고르기</li><li>꾸미고 <b>학교 메일</b>로 받기 (움직이는 영상도 함께!)</li></ol>
- <div style="margin:18px 4px"><button class="btn red big" data-act="start">📸 촬영 시작</button></div>`,
+ <p class="kick" style="margin-top:16px">🧭 이렇게 진행해요</p><ol class="steps2"><li><b>1</b><span>우리 팀 이름 고르기</span></li><li><b>2</b><span>사진 프레임 고르기</span></li><li><b>3</b><span>8번 찍고 마음에 드는 4장 고르기</span></li><li><b>4</b><span>꾸미고 <em>학교 메일</em>로 받기<small>움직이는 영상도 함께!</small></span></li></ol>
+ <div class="startw"><button class="btn red" data-act="start">📸 촬영 시작</button></div>`,
  `<p class="kick">🖼 공개 갤러리</p><p class="sub" style="margin:0 4px 10px">‘사진 공개’를 고른 팀의 네컷이 여기에 걸려요.</p>${B.gal.length?`<div class="gal">${B.gal.map((g,i)=>`<button class="gi" data-act="galOpen" data-i="${i}" style="--r:${((i*53)%7-3)*.8}deg" aria-label="${esc(g.team)} 팀 사진 크게 보기"><img src="${g.thumb}" alt="${esc(g.team)} 팀 네컷 사진"><b>${esc(g.team)}</b></button>`).join('')}</div>`:`<section class="box ctr"><p style="margin:0">아직 공개된 사진이 없어요.<br>첫 번째 주인공이 되어 볼까? ✨</p></section>`}`);
 V.team=()=>{const q=B.q.trim(),list=B.teams.filter(t=>!q||t.name.includes(q)||(t.members||[]).some(m=>m.includes(q)));
  return topbar()+book(`<div class="stage" aria-hidden="true"><span>🎄</span><span>📸</span><span>🐱</span><i class="t t1"></i><i class="t t2"></i></div><p class="kick">📖 1단계</p><h2 class="mt">어느 팀이야?</h2><p>입장할 때 등록한 <b>우리 팀 이름</b>을 오른쪽에서 골라 줘. 사진은 <b>팀원1(대표)</b>의 학교 메일로 보내 줄게!</p><div style="margin:14px 4px"><button class="btn ghost" data-act="home">← 처음으로</button></div>`,
@@ -449,17 +471,17 @@ V.team=()=>{const q=B.q.trim(),list=B.teams.filter(t=>!q||t.name.includes(q)||(t
  ${B.conn==='off'&&!B.teams.length?'<p class="msg bad">구글 시트에 연결되지 않았어요. 인터넷을 확인해 주세요.</p>':''}
  <div class="teams">${list.map(t=>`<button class="tbtn" data-act="teamPick" data-k="${esc(t.id)}"><b>${esc(t.name)}</b><span class="sub">${(t.members||[]).map(esc).join(' · ')}</span>${t.photo?'<em>📸 이미 찍었어요 · 또 찍을 수 있어요</em>':''}</button>`).join('')||`<p class="sub ctr">${B.teams.length?'검색한 팀이 없어요.':'팀 목록을 불러오는 중…'}</p>`}</div>`)};
 V.layout=()=>topbar()+book(`<p class="kick">👀 미리 보기</p><div class="prev"><img id="lprev" alt="사진 틀 미리 보기"></div>`,
- `<p class="kick">✏️ 2단계 · 사진 모양</p><div class="opts">${Object.keys(LAYOUT).map(k=>`<button class="opt ${B.layout===k?'on':''}" data-act="lay" data-k="${k}"><span class="lay ${k==='strip'?'s4':k==='polaroid'?'g4 p4':'g4'}">${'<span></span>'.repeat(4)}</span>${LAYOUT[k].name}</button>`).join('')}</div>
- <p class="kick">🎨 틀 색깔</p><div class="opts">${Object.keys(FRAMES).filter(k=>frameOk(k,B.layout)).map(k=>`<button class="opt ${B.frame===k?'on':''}" data-act="frame" data-k="${k}"><i style="background:${FRAMES[k].bg}"></i>${FRAMES[k].name}</button>`).join('')}</div>
+ `<p class="kick">✏️ 2단계 · 사진 모양</p><div class="opts">${['strip','grid','polaroid'].filter(k=>LAYOUT[k]).map(k=>`<button class="opt ${B.layout===k?'on':''}" data-act="lay" data-k="${k}"><span class="lay ${k==='strip'?'s4':k==='polaroid'?'g4 p4':'g4'}">${'<span></span>'.repeat(4)}</span>${LAYOUT[k].name}</button>`).join('')}</div>
+ ${frameOpts()}${capOpts()}
  <div class="row2"><button class="btn ghost" data-act="team">← 팀 다시 고르기</button><button class="btn red" data-act="toShoot">촬영하러 가기 ▶</button></div>`);
-V.shoot=()=>{const L=LAYOUT[B.layout],c=cellsOf(L,B.frame)[0];return topbar()+book(`<div class="cam" style="--ar:${c.w}/${c.h}"><video id="video" class="${CFG.mirror?'mir':''}" playsinline muted></video><canvas id="fxc" class="fxc ${CFG.mirror?'mir':''}" aria-hidden="true"></canvas><div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="vf1">● SIREN CAM</span><span class="vf2">${vfDate()}</span></div><div class="count" id="count"></div><div class="flash" id="flash"></div><div class="rec" id="rec"><i></i>영상 녹화 중</div><div class="pillbar" id="pill">${B.running?'':'준비되면 ▶ 촬영 시작!'}</div><div class="camerr" id="camerr" hidden><p></p><button class="btn" data-act="camRetry">다시 시도</button></div></div>`,
+V.shoot=()=>{const L=LAYOUT[B.layout],c=cellsOf(L,B.frame)[0];return topbar()+book(`<div class="cam" style="--ar:${c.w}/${c.h}"><video id="video" class="${CFG.mirror?'mir':''}" playsinline muted></video><canvas id="fxc" class="fxc ${CFG.mirror?'mir':''}" aria-hidden="true"></canvas><div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="vf1">● SIREN CAM</span><span class="vf2">${vfDate()}</span></div><div class="count" id="count"></div><div class="flash" id="flash"></div><div class="rec" id="rec"><i></i>영상 녹화 중</div><div class="pillbar" id="pill">${B.running?'':'준비되면 ▶ 촬영 시작!'}</div><div class="camerr" id="camerr" hidden><p></p><button class="btn" data-act="camRetry">다시 시도</button></div></div><div class="camsw"><span id="camname">${camLabel?'📷 '+esc(camLabel.replace(/\s*\([0-9a-f:]+\)$/i,'')):''}</span><button class="btn ghost sm" data-act="camNext" ${B.running?'disabled':''}>🔄 카메라 바꾸기</button></div>`,
  `<p class="kick">✏️ 3단계 · ${CFG.shots}번 찍기</p><p style="margin:0 4px 10px">한 장마다 <b>${CFG.count}초</b> 카운트다운 후 찍혀요. 카운트다운 동안의 모습은 <b>영상</b>으로도 남아요!</p><p class="kick">🎅 얼굴 스티커</p><div class="opts o5">${Object.keys(STK).map(k=>`<button class="opt ${CFG.stk===k?'on':''}" data-act="stk" data-k="${k}" ${B.running?'disabled':''}>${STK[k]}</button>`).join('')}</div><p class="sub fxmsg" id="fxmsg" aria-live="polite"></p><div id="thumbw">${thumbsHTML(false)}</div>
  <div class="row2"><button class="btn ghost" data-act="layoutBack" ${B.running?'disabled':''}>← 모양 다시 고르기</button><button class="btn red" id="goShoot" data-act="shoot" ${B.running?'disabled':''}>${B.running?'찍는 중…':'▶ 촬영 시작'}</button></div>`)};
 V.pick=()=>topbar()+book(`<p class="kick">👀 미리 보기</p><div class="prev"><img id="pprev" alt="고른 사진 미리 보기"></div>`,
  `<p class="kick">✏️ 4단계 · 4장 고르기</p><p style="margin:0 4px 10px">마음에 드는 사진을 <b>순서대로 4장</b> 눌러 줘. 다시 누르면 빠져요. (${B.picked.length}/4)</p>${thumbsHTML(true)}
  <div class="row2"><button class="btn ghost" data-act="reshoot">↺ 다시 찍기</button><button class="btn red" data-act="toDeco" ${B.picked.length===4?'':'disabled'}>꾸미기로 ▶</button></div>`);
 V.deco=()=>topbar()+book(`<p class="kick">👀 미리 보기</p><div class="prev"><img id="dprev" alt="꾸민 사진 미리 보기"></div>`,
- `<p class="kick">✏️ 5단계 · 꾸미기</p><p class="kick">🎨 틀 색깔</p><div class="opts">${Object.keys(FRAMES).filter(k=>frameOk(k,B.layout)).map(k=>`<button class="opt ${B.frame===k?'on':''}" data-act="frame" data-k="${k}"><i style="background:${FRAMES[k].bg}"></i>${FRAMES[k].name}</button>`).join('')}</div>
+ `<p class="kick">✏️ 5단계 · 꾸미기</p>${frameOpts()}${capOpts()}
  <p class="kick">🎞 필터</p><div class="opts">${Object.keys(FILTERS).map(k=>`<button class="opt ${B.filter===k?'on':''}" data-act="filter" data-k="${k}">${FILTERS[k].name}</button>`).join('')}</div>
  <div class="row2"><button class="btn ghost" data-act="pickBack">← 사진 다시 고르기</button><button class="btn red" data-act="finish">완성하기 ▶</button></div>`);
 V.result=()=>{const o=B.out||{},t=B.team||{},sv=B.saved;return topbar()+book(`<p class="kick">🎉 완성!</p><div class="prevs"><figure><img src="${o.jpg}" alt="완성된 네컷 사진"><figcaption>📷 네컷 사진</figcaption></figure>${CFG.video?`<figure>${o.vurl?`<video src="${o.vurl}" autoplay loop muted playsinline aria-label="움직이는 네컷 영상"></video>`:o.making?`<div class="box ctr" style="width:100%"><p>🎬 움직이는 영상 만드는 중…</p><div class="prog"><i id="vprog" style="width:${(o.vp||0)*100}%"></i></div></div>`:'<p class="sub">영상을 만들지 못했어요</p>'}<figcaption>🎬 움직이는 네컷</figcaption></figure>`:''}</div>`,
@@ -489,10 +511,12 @@ const act={
    lay(el){B.layout=el.dataset.k;if(!frameOk(B.frame,B.layout))B.frame='red';render()},
  stk(el){CFG.stk=el.dataset.k;saveCfg();if(CFG.stk!=='none')fxLoad();render()},
  frame(el){B.frame=el.dataset.k;render()},
+ capPick(el){B.cap=+el.dataset.k;render()},
  filter(el){B.filter=el.dataset.k;render()},
  toShoot(){B.shots=[];B.clips=[];B.picked=[];go('shoot')},
  layoutBack(){go('layout')},
  shoot(){runShots()},
+ async camNext(){const l=await camList();if(l.length<2){toast('연결된 카메라가 하나뿐이에요.');return}const cur=stream&&stream.getVideoTracks()[0]?stream.getVideoTracks()[0].getSettings().deviceId:CFG.cam;const i=l.findIndex(d=>d.deviceId===cur);CFG.cam=l[(i+1)%l.length].deviceId;saveCfg();const e=$('#camerr');if(e)e.hidden=true;const b=$('#goShoot');if(b)b.disabled=false;await startCam();const n=$('#camname');if(n)n.textContent=camLabel?'📷 '+camLabel.replace(/\s*\([0-9a-f:]+\)$/i,''):''},
  camRetry(){const e=$('#camerr');if(e)e.hidden=true;const b=$('#goShoot');if(b)b.disabled=false;startCam()},
  pick(el){const i=+el.dataset.i,k=B.picked.indexOf(i);if(k>=0)B.picked.splice(k,1);else if(B.picked.length<4)B.picked.push(i);else{toast('4장까지만 고를 수 있어요. 빼고 싶은 사진을 먼저 눌러 줘!');return}beep(740,.06);render()},
  reshoot(){B.shots=[];B.clips=[];B.picked=[];go('shoot')},
@@ -516,7 +540,7 @@ const act={
  resetPin(){PIN='';store('nb_pin','');closeModal();B.screen='setup';render()}};
 async function setModal(){let cams=[];try{cams=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput')}catch(e){}
  const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button class="segb ${String(CFG[k])===String(v)?'on':''}" data-act="sset" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
- modal(`<h2>⚙ 포토부스 설정</h2><div class="set"><span>찍는 장수</span>${seg('shots',[[4,'4장'],[6,'6장'],[8,'8장']])}<span>카운트다운</span>${seg('count',[[3,'3초'],[5,'5초'],[7,'7초'],[10,'10초']])}<span>거울 모드</span>${seg('mirror',[[true,'켜기'],[false,'끄기']])}<span>영상 녹화</span>${seg('video',[[true,'켜기'],[false,'끄기']])}
+ modal(`<h2>⚙ 포토부스 설정</h2><div class="set"><span>카운트다운</span>${seg('count',[[3,'3초'],[5,'5초'],[7,'7초'],[10,'10초']])}<span>거울 모드</span>${seg('mirror',[[true,'켜기'],[false,'끄기']])}<span>영상 녹화</span>${seg('video',[[true,'켜기'],[false,'끄기']])}
  ${cams.length>1?`<span>카메라</span>${seg('cam',[['','기본'],...cams.map((c,i)=>[c.deviceId,c.label||'카메라 '+(i+1)])])}`:''}<span>연결</span><div><button class="btn ghost" data-act="ping">연결 확인</button> <button class="btn ghost" data-act="resetPin">PIN 다시 넣기</button><p class="msg" id="cmsg"></p></div></div><div class="row2" style="margin-top:14px"><span></span><button class="btn red" data-act="closeModal">닫기</button></div>`,true)}
 let idleT=0;function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{if(B.screen==='result'&&B.saved)act.home()},90000)}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=act[el.dataset.act];if(f){e.preventDefault();f(el)}});
