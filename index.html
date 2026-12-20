@@ -114,6 +114,28 @@ h2.mt{font-size:26px;margin:0 0 8px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--snow);padding:10px 18px;box-shadow:0 0 0 3px var(--gold)}
 .toast[hidden]{display:none}
 @media(max-width:900px){.book,.book.even{display:block;height:auto}.book::after{display:none}.page{overflow:visible}.page+.page{margin-top:8px}.pl,.pr{padding:14px;box-shadow:none}.ribbon{display:none}}
+
+/* vintage */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.09;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.page{background-color:#f6ecd6}
+.spy{position:relative;height:170px;margin:0 4px 16px;overflow:hidden;background:radial-gradient(60% 90% at 30% 40%,#3a3550,#16131f);box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink)}
+.spy::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#e8505b 0 18px,#3fa06a 18px 36px,#f4c542 36px 54px);opacity:.7}
+.scam{position:absolute;left:14%;top:44px;width:120px;height:78px;background:linear-gradient(180deg,#6b5b4d,#4a3d33);border-radius:6px;box-shadow:inset 0 0 0 3px #2a2018,0 8px 0 rgba(0,0,0,.35);animation:pan 6s ease-in-out infinite;transform-origin:50% -40px}
+.scam::before{content:'';position:absolute;left:50%;top:-38px;width:6px;height:38px;background:#2a2018}
+.scam::after{content:'';position:absolute;left:10px;top:-8px;width:34px;height:10px;background:#4a3d33;box-shadow:inset 0 0 0 2px #2a2018}
+.lens{position:absolute;right:-26px;top:12px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#9fd0ff 0 8%,#1b2a3a 10% 46%,#0b0f14 48% 60%,#2a2018 62%);box-shadow:0 0 0 4px #2a2018}
+.led{position:absolute;left:10px;top:12px;width:12px;height:12px;border-radius:50%;background:#ff2b40;box-shadow:0 0 12px 4px rgba(255,43,64,.8);animation:blink 1s steps(2) infinite}
+@keyframes pan{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg)}}
+.snote{position:absolute;right:9%;top:30px;padding:12px 14px;width:130px;font-size:14px;line-height:1.45;color:#3a2a20;background:#efe2c4;transform:rotate(4deg);box-shadow:0 6px 0 rgba(0,0,0,.3);font-family:inherit}
+.snote::before{content:'';position:absolute;left:50%;top:-8px;width:44px;height:16px;margin-left:-22px;background:rgba(255,230,160,.75);transform:rotate(-3deg)}
+.snote b{color:#b8203a}
+.story{line-height:1.75}.redt{color:#d6283f}
+.vf{position:absolute;inset:14px;z-index:2;pointer-events:none;color:#fff;font-size:15px;letter-spacing:1px;text-shadow:0 0 4px rgba(0,0,0,.8)}
+.vf i{position:absolute;width:34px;height:34px;border:3px solid rgba(255,255,255,.85)}
+.vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}.vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.vf1{position:absolute;right:46px;top:8px;color:#ff5a6a}.vf2{position:absolute;right:46px;top:30px;color:#ff9a3c;font-weight:700}.cam .rec{left:58px;top:20px}
+.cam video{filter:sepia(.18) contrast(1.04)}
+@media (prefers-reduced-motion:reduce){.scam,.led{animation:none}}
 </style>
 </head>
 <body>
@@ -133,7 +155,7 @@ const CFG=Object.assign({shots:6,count:5,mirror:true,video:true,cam:'',sound:tru
 const saveCfg=()=>store('nb_cfg',CFG);
 const LAYOUT={grid:{W:1200,H:1800,cells:[[40,190],[620,190],[40,930],[620,930]].map(([x,y])=>({x,y,w:540,h:700})),name:'2×2 네컷'},
  strip:{W:600,H:1800,cells:[0,1,2,3].map(i=>({x:30,y:150+i*363,w:540,h:345})),name:'세로 네컷'}};
-const FRAMES={red:{name:'빨간 표지',bg:'#7d2f3c',ac:'#ffd166',tx:'#fff8ec',sub:'#ffd6dc'},forest:{name:'눈 숲',bg:'#1d4a3f',ac:'#ffd166',tx:'#fff8ec',sub:'#bfe8d4'},sea:{name:'인어섬',bg:'#17507c',ac:'#ffb7c9',tx:'#fff8ec',sub:'#cdefff'},snow:{name:'하얀 눈',bg:'#fbf3e2',ac:'#c8405c',tx:'#2a2438',sub:'#6b6079'}};
+const FRAMES={red:{name:'빨간 표지',bg:'#7d2f3c',ac:'#ffd166',tx:'#fff8ec',sub:'#ffd6dc'},forest:{name:'눈 숲',bg:'#1d4a3f',ac:'#ffd166',tx:'#fff8ec',sub:'#bfe8d4'},sea:{name:'인어섬',bg:'#17507c',ac:'#ffb7c9',tx:'#fff8ec',sub:'#cdefff'},snow:{name:'하얀 눈',bg:'#fbf3e2',ac:'#c8405c',tx:'#2a2438',sub:'#6b6079'},film:{name:'옛날 필름',bg:'#1c1714',ac:'#ff9a3c',tx:'#f4ead6',sub:'#8a7a66',film:1}};
 const FILTERS={none:{name:'원본',f:'none'},warm:{name:'따뜻한 필름',f:'sepia(.32) saturate(1.25) contrast(1.05) brightness(1.03)'},cool:{name:'겨울 밤',f:'saturate(.85) hue-rotate(-12deg) brightness(1.05) contrast(1.05)'},bw:{name:'흑백',f:'grayscale(1) contrast(1.12)'}};
 const B={screen:PIN?'home':'setup',teams:[],q:'',team:null,layout:'grid',frame:'red',filter:'none',shots:[],clips:[],picked:[],running:false,out:null,saved:null,publish:false,gal:[],conn:'wait',quota:null};
 
@@ -157,6 +179,7 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}.${String(d.getMon
 const FONT=(n,b)=>`${b?'bold ':''}${n}px Galmuri11, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif`;
 function drawBase(x,L,fr,s,team){const F=FRAMES[fr],W=L.W*s,H=L.H*s,strip=L===LAYOUT.strip;
  x.save();x.fillStyle=F.bg;x.fillRect(0,0,W,H);
+ if(F.film){x.fillStyle='#f4ead6';const hw=14*s,hh=20*s,g=36*s;for(let y=10*s;y<H-hh;y+=g){x.fillRect(8*s,y,hw,hh);x.fillRect(W-8*s-hw,y,hw,hh)}}
  x.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<40;i++){const px=((i*137)%L.W)*s,py=((i*311)%L.H)*s;x.fillRect(px,py,4*s,4*s)}
  const fl=['#e8505b','#3fa06a','#f4c542'];x.strokeStyle=F.sub;x.lineWidth=3*s;x.beginPath();x.moveTo(10*s,22*s);x.quadraticCurveTo(W/2,62*s,W-10*s,22*s);x.stroke();
  const nf=strip?9:16;for(let i=0;i<nf;i++){const px=(24+i*(L.W-48)/(nf-1))*s,t=i/(nf-1),py=(22+40*2*t*(1-t)*1.0)*s;x.fillStyle=fl[i%3];x.beginPath();x.moveTo(px-12*s,py);x.lineTo(px+12*s,py);x.lineTo(px,py+26*s);x.closePath();x.fill()}
@@ -168,8 +191,9 @@ function drawBase(x,L,fr,s,team){const F=FRAMES[fr],W=L.W*s,H=L.H*s,strip=L===LA
  x.font=`${(strip?34:44)*s}px sans-serif`;x.fillText('🐹 🐱 🐰 🐭 🧜‍♀️',W/2,(fy+(strip?150:180))*s);x.restore()}
 function drawCell(x,src,c,s,filter,mirror){if(!src)return;const sw=src.videoWidth||src.width,sh=src.videoHeight||src.height;if(!sw||!sh)return;const ar=c.w/c.h;let cw=sw,ch=sh,cx=0,cy=0;if(sw/sh>ar){cw=sh*ar;cx=(sw-cw)/2}else{ch=sw/ar;cy=(sh-ch)/2}
  x.save();x.beginPath();x.rect(c.x*s,c.y*s,c.w*s,c.h*s);x.clip();x.filter=FILTERS[filter].f;if(mirror){x.translate((c.x*2+c.w)*s,0);x.scale(-1,1)}x.drawImage(src,cx,cy,cw,ch,c.x*s,c.y*s,c.w*s,c.h*s);x.restore()}
+function stampCell(x,c,s){const t="'26 12 24";x.save();x.font=FONT(Math.max(16,c.w*.05)*s,1);x.textAlign='right';x.textBaseline='bottom';x.shadowColor='rgba(255,120,30,.9)';x.shadowBlur=8*s;x.fillStyle='#ff9a3c';x.fillText(t,(c.x+c.w-14)*s,(c.y+c.h-10)*s);x.restore()}
 function compose(srcs,s){const L=LAYOUT[B.layout],c=document.createElement('canvas');c.width=L.W*s;c.height=L.H*s;const x=c.getContext('2d');drawBase(x,L,B.frame,s,B.team?B.team.name:'우리 팀');
- L.cells.forEach((cell,i)=>{if(srcs[i])drawCell(x,srcs[i],cell,s,B.filter,CFG.mirror);else{x.fillStyle='rgba(255,255,255,.08)';x.fillRect(cell.x*s,cell.y*s,cell.w*s,cell.h*s);x.fillStyle='rgba(255,255,255,.5)';x.textAlign='center';x.font=FONT(40*s,1);x.fillText(String(i+1),(cell.x+cell.w/2)*s,(cell.y+cell.h/2+14)*s)}});return c}
+ L.cells.forEach((cell,i)=>{if(srcs[i]){drawCell(x,srcs[i],cell,s,B.filter,CFG.mirror);stampCell(x,cell,s)}else{x.fillStyle='rgba(255,255,255,.08)';x.fillRect(cell.x*s,cell.y*s,cell.w*s,cell.h*s);x.fillStyle='rgba(255,255,255,.5)';x.textAlign='center';x.font=FONT(40*s,1);x.fillText(String(i+1),(cell.x+cell.w/2)*s,(cell.y+cell.h/2+14)*s)}});return c}
 
 /* ---------- camera ---------- */
 let stream=null;
@@ -207,7 +231,7 @@ async function makeVideo(onp){const clips=B.picked.map(i=>B.clips[i]);if(!CFG.vi
  if(vids.some(v=>!v))return null;const dur=Math.max(1500,Math.min(...clips.map(cl=>cl.ms))-200);
  const out=c.captureStream(30),rec=new MediaRecorder(out,{mimeType:recMime(),videoBitsPerSecond:3000000}),chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
  await Promise.all(vids.map(v=>{v.currentTime=0;return v.play().catch(()=>{})}));const t0=performance.now();rec.start(200);
- await new Promise(res=>{const step=()=>{const t=performance.now()-t0;x.drawImage(base,0,0);vids.forEach((v,i)=>drawCell(x,v,L.cells[i],s,B.filter,CFG.mirror));onp&&onp(Math.min(1,t/dur));if(t<dur)requestAnimationFrame(step);else res()};step()});
+ await new Promise(res=>{const step=()=>{const t=performance.now()-t0;x.drawImage(base,0,0);vids.forEach((v,i)=>{drawCell(x,v,L.cells[i],s,B.filter,CFG.mirror);stampCell(x,L.cells[i],s)});onp&&onp(Math.min(1,t/dur));if(t<dur)requestAnimationFrame(step);else res()};step()});
  const done=new Promise(r=>rec.onstop=r);rec.stop();await done;vids.forEach(v=>{v.pause();URL.revokeObjectURL(v.src)});return new Blob(chunks,{type:rec.mimeType})}
 const blobURL=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 function thumbOf(c){for(const q of [.72,.6,.5,.4]){const t=document.createElement('canvas'),w=B.layout==='grid'?240:150;t.width=w;t.height=Math.round(c.height*w/c.width);t.getContext('2d').drawImage(c,0,0,t.width,t.height);const u=t.toDataURL('image/jpeg',q);if(u.length<42000)return u}return ''}
@@ -220,15 +244,15 @@ const topbar=()=>`<div class="top"><span class="chip">📸 세이렌의 포토�
  <button class="ib" data-act="snd" aria-label="효과음 켜고 끄기">${CFG.sound?'🔊':'🔇'}</button><button class="ib" data-act="settings" aria-label="포토부스 설정">⚙</button></div>`;
 const book=(L,R,even)=>`<div class="book ${even?'even':''}"><div class="page pl">${L}</div><div class="page pr"><i class="ribbon" aria-hidden="true"></i>${R}</div></div>`;
 const V={};
-V.setup=()=>`<div class="top"><span class="chip">📸 세이렌의 포토부스</span></div>`+book(`<div class="stage" aria-hidden="true"><span>🧜‍♀️</span><span>📸</span><span>🐹</span><i class="t t1"></i><i class="t t2"></i></div><p class="kick">📖 처음 한 번만</p><h2 class="mt">이 노트북을 포토부스로 쓸게요</h2><p>방탈출 <b>관리자 PIN</b>을 넣으면 등록된 팀 목록을 불러오고, 찍은 사진을 선생님 구글 드라이브에 저장해요. PIN은 이 기기에만 기억돼요.</p>`,
+V.setup=()=>`<div class="top"><span class="chip">📸 세이렌의 포토부스</span></div>`+book(`<div class="stage" aria-hidden="true"><span>🧜‍♀️</span><span>📸</span><span>🐹</span><i class="t t1"></i><i class="t t2"></i></div><p class="kick">📖 처음 한 번만</p><h2 class="mt">이 노트북을 포토부스로 쓸게요</h2><p>방탈출 <b>관리자 PIN</b>을 넣으면 등록된 팀 목록을 불러오고, 찍은 사진을 선생님 구글 드라이브에 저장해요. PIN은 이 노트북 브라우저에만 기억되고, 저절로 바뀌지 않아요. 다른 PIN으로 바꾸려면 ⚙ → ‘PIN 다시 넣기’를 눌러요.</p>`,
  `<p class="kick">🔑 관리자 PIN</p><section class="box"><input id="pin" class="inp" type="password" inputmode="numeric" maxlength="8" placeholder="관리자 PIN" autocomplete="off" aria-label="관리자 PIN"><p class="msg bad" id="pmsg"></p><button class="btn red big" data-act="setPin">연결하기 ▶</button></section>`,true);
-V.home=()=>topbar()+book(`<div class="stage" aria-hidden="true"><span>🧜‍♀️</span><span>📸</span><span>🐹</span><i class="t t1"></i><i class="t t2"></i></div>
- <p class="kick">📖 기다리는 동안</p><h2 class="mt">세이렌의 포토부스</h2><p>세이렌이 크리스마스 선물을 훔쳐 가기 전에, 우리 팀의 모습을 네컷 사진으로 남겨 두자!</p>
+V.home=()=>topbar()+book(`<div class="spy" aria-hidden="true"><div class="scam"><i class="lens"></i><i class="led"></i></div><div class="snote">너희 얼굴,<br>잘 기억해 둘게.<br><b>— S</b></div></div>
+ <p class="kick">📼 프롤로그 이전 · 12월 24일 밤</p><h2 class="mt">누군가 우릴 지켜보고 있어…</h2><p class="story">방탈출 입장을 기다리던 그때, 구석의 낡은 카메라에 <b class="redt">빨간 불</b>이 깜빡였다.<br>렌즈가 우리를 따라 천천히 돌아간다. 카메라 아래엔 젖은 쪽지 한 장…<br>세이렌이 우리 얼굴을 먼저 기억하기 전에, <b>우리가 먼저 찍어 남겨 두자!</b></p>
  <ol class="steps"><li>우리 팀 이름 고르기</li><li>사진 모양 고르기</li><li>${CFG.shots}번 찍고 마음에 드는 4장 고르기</li><li>꾸미고 <b>학교 메일</b>로 받기 (움직이는 영상도 함께!)</li></ol>
  <div style="margin:18px 4px"><button class="btn red big" data-act="start">📸 촬영 시작</button></div>`,
  `<p class="kick">🖼 공개 갤러리</p><p class="sub" style="margin:0 4px 10px">‘사진 공개’를 고른 팀의 네컷이 여기에 걸려요.</p>${B.gal.length?`<div class="gal">${B.gal.map((g,i)=>`<button class="gi" data-act="galOpen" data-i="${i}" style="--r:${((i*53)%7-3)*.8}deg" aria-label="${esc(g.team)} 팀 사진 크게 보기"><img src="${g.thumb}" alt="${esc(g.team)} 팀 네컷 사진"><b>${esc(g.team)}</b></button>`).join('')}</div>`:`<section class="box ctr"><p style="margin:0">아직 공개된 사진이 없어요.<br>첫 번째 주인공이 되어 볼까? ✨</p></section>`}`);
 V.team=()=>{const q=B.q.trim(),list=B.teams.filter(t=>!q||t.name.includes(q)||(t.members||[]).some(m=>m.includes(q)));
- return topbar()+book(`<div class="stage" aria-hidden="true"><span>🎄</span><span>📸</span><span>🐱</span><i class="t t1"></i><i class="t t2"></i></div><p class="kick">📖 1단계</p><h2 class="mt">어느 팀이야?</h2><p>입장할 때 등록한 <b>우리 팀 이름</b>을 오른쪽에서 골라 줘. 사진은 등록할 때 적은 학번의 학교 메일로 보내 줄게!</p><div style="margin:14px 4px"><button class="btn ghost" data-act="home">← 처음으로</button></div>`,
+ return topbar()+book(`<div class="stage" aria-hidden="true"><span>🎄</span><span>📸</span><span>🐱</span><i class="t t1"></i><i class="t t2"></i></div><p class="kick">📖 1단계</p><h2 class="mt">어느 팀이야?</h2><p>입장할 때 등록한 <b>우리 팀 이름</b>을 오른쪽에서 골라 줘. 사진은 <b>팀원1(대표)</b>의 학교 메일로 보내 줄게!</p><div style="margin:14px 4px"><button class="btn ghost" data-act="home">← 처음으로</button></div>`,
  `<p class="kick">🎄 등록된 팀</p><input class="inp" id="tq" placeholder="🔍 팀 이름·팀원 이름 검색" value="${esc(B.q)}" autocomplete="off" aria-label="팀 검색">
  ${B.conn==='off'&&!B.teams.length?'<p class="msg bad">구글 시트에 연결되지 않았어요. 인터넷을 확인해 주세요.</p>':''}
  <div class="teams">${list.map(t=>`<button class="tbtn" data-act="teamPick" data-k="${esc(t.id)}"><b>${esc(t.name)}</b><span class="sub">${(t.members||[]).map(esc).join(' · ')}</span>${t.photo?'<em>📸 이미 찍었어요 · 또 찍을 수 있어요</em>':''}</button>`).join('')||`<p class="sub ctr">${B.teams.length?'검색한 팀이 없어요.':'팀 목록을 불러오는 중…'}</p>`}</div>`)};
@@ -236,7 +260,7 @@ V.layout=()=>topbar()+book(`<p class="kick">👀 미리 보기</p><div class="pr
  `<p class="kick">✏️ 2단계 · 사진 모양</p><div class="opts">${Object.keys(LAYOUT).map(k=>`<button class="opt ${B.layout===k?'on':''}" data-act="lay" data-k="${k}"><span class="lay ${k==='grid'?'g4':'s4'}">${'<span></span>'.repeat(4)}</span>${LAYOUT[k].name}</button>`).join('')}</div>
  <p class="kick">🎨 틀 색깔</p><div class="opts">${Object.keys(FRAMES).map(k=>`<button class="opt ${B.frame===k?'on':''}" data-act="frame" data-k="${k}"><i style="background:${FRAMES[k].bg}"></i>${FRAMES[k].name}</button>`).join('')}</div>
  <div class="row2"><button class="btn ghost" data-act="team">← 팀 다시 고르기</button><button class="btn red" data-act="toShoot">촬영하러 가기 ▶</button></div>`);
-V.shoot=()=>{const L=LAYOUT[B.layout],c=L.cells[0];return topbar()+book(`<div class="cam" style="--ar:${c.w}/${c.h}"><video id="video" class="${CFG.mirror?'mir':''}" playsinline muted></video><div class="count" id="count"></div><div class="flash" id="flash"></div><div class="rec" id="rec"><i></i>영상 녹화 중</div><div class="pillbar" id="pill">${B.running?'':'준비되면 ▶ 촬영 시작!'}</div><div class="camerr" id="camerr" hidden><p></p><button class="btn" data-act="camRetry">다시 시도</button></div></div>`,
+V.shoot=()=>{const L=LAYOUT[B.layout],c=L.cells[0];return topbar()+book(`<div class="cam" style="--ar:${c.w}/${c.h}"><video id="video" class="${CFG.mirror?'mir':''}" playsinline muted></video><div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="vf1">● SIREN CAM</span><span class="vf2">DEC.24 '26 &nbsp;23:59</span></div><div class="count" id="count"></div><div class="flash" id="flash"></div><div class="rec" id="rec"><i></i>영상 녹화 중</div><div class="pillbar" id="pill">${B.running?'':'준비되면 ▶ 촬영 시작!'}</div><div class="camerr" id="camerr" hidden><p></p><button class="btn" data-act="camRetry">다시 시도</button></div></div>`,
  `<p class="kick">✏️ 3단계 · ${CFG.shots}번 찍기</p><p style="margin:0 4px 10px">한 장마다 <b>${CFG.count}초</b> 카운트다운 후 찍혀요. 카운트다운 동안의 모습은 <b>영상</b>으로도 남아요!</p><div id="thumbw">${thumbsHTML(false)}</div>
  <div class="row2"><button class="btn ghost" data-act="layoutBack" ${B.running?'disabled':''}>← 모양 다시 고르기</button><button class="btn red" id="goShoot" data-act="shoot" ${B.running?'disabled':''}>${B.running?'찍는 중…':'▶ 촬영 시작'}</button></div>`)};
 V.pick=()=>topbar()+book(`<p class="kick">👀 미리 보기</p><div class="prev"><img id="pprev" alt="고른 사진 미리 보기"></div>`,
@@ -247,9 +271,9 @@ V.deco=()=>topbar()+book(`<p class="kick">👀 미리 보기</p><div class="prev
  <p class="kick">🎞 필터</p><div class="opts">${Object.keys(FILTERS).map(k=>`<button class="opt ${B.filter===k?'on':''}" data-act="filter" data-k="${k}">${FILTERS[k].name}</button>`).join('')}</div>
  <div class="row2"><button class="btn ghost" data-act="pickBack">← 사진 다시 고르기</button><button class="btn red" data-act="finish">완성하기 ▶</button></div>`);
 V.result=()=>{const o=B.out||{},t=B.team||{},sv=B.saved;return topbar()+book(`<p class="kick">🎉 완성!</p><div class="prevs"><figure><img src="${o.jpg}" alt="완성된 네컷 사진"><figcaption>📷 네컷 사진</figcaption></figure>${CFG.video?`<figure>${o.vurl?`<video src="${o.vurl}" autoplay loop muted playsinline aria-label="움직이는 네컷 영상"></video>`:o.making?`<div class="box ctr" style="width:100%"><p>🎬 움직이는 영상 만드는 중…</p><div class="prog"><i id="vprog" style="width:${(o.vp||0)*100}%"></i></div></div>`:'<p class="sub">영상을 만들지 못했어요</p>'}<figcaption>🎬 움직이는 네컷</figcaption></figure>`:''}</div>`,
- `<p class="kick">📧 6단계 · 받기</p><section class="box"><h3>${esc(t.name||'')}</h3><p class="sub" style="margin:0">${(t.members||[]).map(esc).join(' · ')}</p><p style="margin:8px 0 0">${t.nsid?`학교 메일 <b>${t.nsid}명</b>에게 사진${CFG.video?'과 영상':''}을 보내요.`:'⚠️ 학번이 등록되지 않아 메일은 보낼 수 없어요. 사진은 선생님 드라이브에 저장돼요.'}${t.phone?'<br>📱 휴대폰 번호가 있어서 선생님이 카카오톡으로도 보내 줄 거예요.':''}</p></section>
+ `<p class="kick">📧 6단계 · 받기</p><section class="box"><h3>${esc(t.name||'')}</h3><p class="sub" style="margin:0">${(t.members||[]).map(esc).join(' · ')}</p><p style="margin:8px 0 0">${t.nsid?`팀원1(대표) <b>${esc((t.members||[])[0]||'')}</b>의 학교 메일로 사진${CFG.video?'과 영상':''}을 보내요.`:'⚠️ 학번이 등록되지 않아 메일은 보낼 수 없어요. 사진은 선생님 드라이브에 저장돼요.'}${t.phone?'<br>📱 휴대폰 번호가 있어서 선생님이 카카오톡으로도 보내 줄 거예요.':''}</p></section>
  <label class="chk"><input type="checkbox" id="pub" ${B.publish?'checked':''}><span><b>🖼 갤러리에 사진 공개하기</b><br><span class="sub">포토부스 첫 화면에서 다른 친구들이 우리 사진을 볼 수 있어요. 언제든 끌 수 있어요.</span></span></label>
- ${sv?`<p class="msg ok">✔ 저장했어요!${sv.mailed?` 학교 메일 ${sv.mailed}명에게 보냈어요.`:''}</p>${sv.mailErr?`<p class="msg bad">메일은 보내지 못했어요: ${esc(sv.mailErr)}</p>`:''}<div class="row2"><button class="btn ghost" data-act="download">💾 이 노트북에 내려받기</button><button class="btn red" data-act="home">처음으로 ▶</button></div>`
+ ${sv?`<p class="msg ok">✔ 저장했어요!${sv.mailed?` 대표 학교 메일로 보냈어요.`:''}</p>${sv.mailErr?`<p class="msg bad">메일은 보내지 못했어요: ${esc(sv.mailErr)}</p>`:''}<div class="row2"><button class="btn ghost" data-act="download">💾 이 노트북에 내려받기</button><button class="btn red" data-act="home">처음으로 ▶</button></div>`
  :`<div class="row2"><button class="btn ghost" data-act="decoBack" id="decoBack">← 다시 꾸미기</button><button class="btn red" data-act="save" id="saveb" ${o.making?'disabled':''}>${o.making?'영상 만드는 중…':t.nsid?'📧 저장하고 메일 보내기':'💾 저장하기'}</button></div><div class="prog" id="uprog" hidden><i style="width:30%"></i></div><p class="msg" id="smsg"></p>`}`)};
 
 function render(){app.innerHTML=(V[B.screen]||V.home)();const t=document.querySelector('.top');document.documentElement.style.setProperty('--toph',(t?Math.round(t.getBoundingClientRect().bottom+scrollY):60)+'px');after()}
@@ -264,7 +288,7 @@ const go=s=>{B.screen=s;render();scrollTo(0,0)};
 const act={
  async setPin(){const p=($('#pin')||{}).value||'',m=$('#pmsg');if(!/^\d{4,8}$/.test(p)){m.textContent='숫자 4~8자리 PIN을 넣어 주세요.';return}m.textContent='연결하는 중…';
   try{const r=await api('ping',p);if(r.ok){PIN=p;store('nb_pin',p);B.conn='on';B.quota=r.quota;go('home');refreshGallery();refreshTeams()}else m.textContent=r.err==='pin'?'PIN이 맞지 않아요.':'연결하지 못했어요: '+(r.err||'')}catch(e){m.textContent='연결하지 못했어요. 인터넷 연결을 확인해 주세요.'}},
- start(){B.team=null;B.q='';B.shots=[];B.clips=[];B.picked=[];B.out=null;B.saved=null;B.publish=false;B.filter='none';go('team');refreshTeams()},
+ start(){B.team=null;B.q='';B.shots=[];B.clips=[];B.picked=[];B.out=null;B.saved=null;B.publish=false;B.filter='warm';go('team');refreshTeams()},
  home(){tok++;B.running=false;stopCam();B.team=null;B.out=null;B.saved=null;go('home');refreshGallery()},
  team(){go('team');refreshTeams()},
  teamPick(el){const t=B.teams.find(x=>x.id===el.dataset.k);if(!t)return;modal(`<h2>‘${esc(t.name)}’ 팀 맞아?</h2><p class="sub">${(t.members||[]).map(esc).join(' · ')}</p><div class="row2"><button class="btn ghost" data-act="closeModal">아니야</button><button class="btn red" data-act="teamYes" data-k="${esc(t.id)}">맞아! ▶</button></div>`)},
